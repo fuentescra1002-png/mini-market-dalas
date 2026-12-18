@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: mini-market-dalas
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: BRAND_NAME
+        value: Mini Market Dalas, C.A.
+      - key: ADMIN_EMAIL
+        value: confidalas26@gmail.com
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: APP_SECRET_KEY
+        generateValue: true
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false

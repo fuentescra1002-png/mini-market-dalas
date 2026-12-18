@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mini Market Dalas, C.A. — Repostería & Confitería. Plataforma administrativa de pedidos, inventario en tiempo real, tasa BCV automática (USD/Bs.) y Notas de Entrega / Facturas." />
+  <title>Mini Market Dalas, C.A. — Repostería &amp; Confitería</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- ===================================================================
+       1. PANTALLA DE INICIO DE SESIÓN (ACCESO PRIVADO DE PRODUCCIÓN)
+       =================================================================== -->
+  <section id="login-view" class="login-screen">
+    <aside class="login-brand-panel">
+      <div class="login-brand-top">
+        <div class="brand-mark">
+          <img src="/assets/logo.png" alt="Logo Mini Market Dalas, C.A." class="brand-logo-img brand-logo-img--lg" />
+          <div>
+            <div class="brand-title">Mini Market Dalas, C.A.</div>
+            <div class="brand-sub">Repostería &amp; Confitería · RIF J-50904908-3</div>
+          </div>
+        </div>
+
+        <div class="login-hero">
+          <div class="login-eyebrow">Sistema Administrativo &amp; Ventas</div>
+          <h1>Gestión comercial en USD y Bolívares, conectada a la tasa oficial del BCV.</h1>
+          <p>
+            Registra pedidos paso a paso, emite Notas de Entrega o Facturas listas para imprimir,
+            aplica el 16% de IVA automáticamente en pagos en Bolívares y controla tu inventario en tiempo real.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v12"/><path d="M15 9.5a3 3 0 0 0-3-2.5 2.5 2.5 0 0 0 0 5 2.5 2.5 0 0 1 0 5 3 3 0 0 1-3-2.5"/></svg>
+              </div>
+              <div>
+                <strong>Tasa Oficial BCV en Tiempo Real</strong>
+                <span>Sincronización automática USD / Bolívares en catálogo, inventario y documentos fiscales.</span>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <div>
+                <strong>Notas de Entrega / Facturas + IVA Inteligente</strong>
+                <span>Punto de Venta, Pago Móvil y Efectivo con cálculo automático de IVA 16% solo en pagos en Bs.</span>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </div>
+              <div>
+                <strong>Inventario y Descuento Automático de Stock</strong>
+                <span>Crea y actualiza tus productos de repostería y confitería con control de existencias al instante.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-brand-footer">
+        <span>Calle Real del Prado de María, PB, Local A</span>
+        <span>Tel: +58 416-2129010</span>
+        <span>RIF: J-50904908-3</span>
+      </div>
+    </aside>
+
+    <main class="login-form-panel">
+      <div class="mobile-login-brand brand-mark">
+        <img src="/assets/logo.png" alt="Logo Mini Market Dalas, C.A." class="brand-logo-img" />
+        <div>
+          <div class="brand-title">Mini Market Dalas, C.A.</div>
+          <div class="brand-sub" style="color:var(--text-muted);">Repostería &amp; Confitería</div>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <div class="login-card-logo">
+          <img src="/assets/logo.png" alt="Mini Market Dalas, C.A." />
+        </div>
+        <h2>Iniciar Sesión</h2>
+        <p class="subtitle">Acceso exclusivo para el personal autorizado de Mini Market Dalas, C.A.</p>
+
+        <div id="login-error" class="alert-error hidden" role="alert"></div>
+
+        <form id="login-form">
+          <div class="field">
+            <label for="login-email">Correo electrónico</label>
+            <input id="login-email" class="input" type="email" placeholder="correo@ejemplo.com" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="login-password">Contraseña</label>
+            <input id="login-password" class="input" type="password" placeholder="••••••••" autocomplete="current-password" required />
+          </div>
+          <button id="btn-login-submit" type="submit" class="btn btn-primary btn-block">
+            Ingresar al Sistema
+          </button>
+        </form>
+
+        <div class="login-footer-meta">
+          <span>Mini Market Dalas, C.A. · RIF J-50904908-3</span>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================================================================
+       2. APLICACIÓN PRINCIPAL (SIDEBAR + WORKSPACE)
+       =================================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/logo.png" alt="Logo Mini Market Dalas" class="brand-logo-img" />
+        <div style="min-width:0;">
+          <div class="brand-title">Mini Market Dalas</div>
+          <div class="brand-sub">Repostería &amp; Confitería</div>
+        </div>
+      </div>
+
+      <div class="nav-section-title">Módulos Operativos</div>
+      <nav class="nav-list" aria-label="Navegación principal">
+        <button id="nav-dashboard" class="nav-item" data-view="dashboard">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Panel Administrativo</span>
+          <span id="nav-pending-badge" class="nav-badge">0</span>
+        </button>
+
+        <button id="nav-catalog" class="nav-item" data-view="catalog" title="Nuevo Pedido / Nota de Entrega y Factura">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>Nuevo Pedido</span>
+          <span id="nav-cart-badge" class="nav-badge hidden">0</span>
+        </button>
+
+        <button id="nav-inventory" class="nav-item" data-view="inventory" title="Productos Disponibles / Inventario">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span>Productos Disponibles</span>
+          <span id="nav-inventory-badge" class="nav-badge">0</span>
+        </button>
+
+        <button id="nav-integration" class="nav-item" data-view="integration">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>
+          <span>Reportes y Exportación</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div id="user-avatar" class="user-avatar">MD</div>
+          <div class="user-meta">
+            <div id="user-name" class="user-name">Administración Dalas</div>
+            <div id="user-role" class="user-role">Administrador</div>
+          </div>
+        </div>
+        <button id="btn-logout" class="btn btn-sm btn-logout">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Cerrar sesión
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="topbar-title">Panel Administrativo</h1>
+          <p id="topbar-subtitle">Control de pedidos, ventas en USD/Bs. y tasa oficial BCV</p>
+        </div>
+        <div class="topbar-right">
+          <div class="bcv-pill" id="bcv-rate-pill" title="Tasa oficial BCV USD/VES — clic para detalles o actualizar">
+            <button id="btn-open-bcv-modal" type="button" class="bcv-pill-main">
+              <span class="bcv-pill-tag">BCV</span>
+              <strong id="topbar-bcv-value" class="tabular">Bs. —</strong>
+            </button>
+            <button id="btn-refresh-bcv" type="button" class="bcv-pill-refresh" title="Actualizar tasa BCV ahora" aria-label="Actualizar tasa BCV">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+          </div>
+          <div id="live-indicator" class="live-indicator" title="Conexión en tiempo real activa">
+            <span class="live-dot"></span>
+            <span>En vivo</span>
+          </div>
+          <button id="btn-quick-new-order" class="btn btn-primary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nuevo Pedido
+          </button>
+          <button id="btn-mobile-logout" class="btn btn-secondary btn-sm btn-mobile-logout" aria-label="Cerrar sesión">
+            Salir
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace-content">
+        <!-- VISTA A: PANEL ADMINISTRATIVO / DASHBOARD -->
+        <section id="view-dashboard" class="hidden">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Ventas Totales (USD)</span>
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </span>
+              </div>
+              <div id="kpi-revenue" class="kpi-value tabular">$0.00</div>
+              <div id="kpi-revenue-sub" class="kpi-sub tabular">Bs. 0,00 · Acumulado del periodo</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Pedidos Registrados</span>
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </span>
+              </div>
+              <div id="kpi-orders" class="kpi-value tabular">0</div>
+              <div id="kpi-orders-sub" class="kpi-sub">0 pendientes · 0 aprobados</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Ticket Promedio</span>
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </span>
+              </div>
+              <div id="kpi-avg" class="kpi-value tabular">$0.00</div>
+              <div id="kpi-avg-sub" class="kpi-sub tabular">Bs. 0,00 a tasa BCV actual</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Tasa de Despacho</span>
+                <span class="kpi-icon kpi-icon--emerald" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </span>
+              </div>
+              <div id="kpi-dispatch" class="kpi-value tabular">0%</div>
+              <div class="kpi-progress-track" aria-hidden="true">
+                <div id="kpi-dispatch-bar" class="kpi-progress-fill"></div>
+              </div>
+              <div id="kpi-dispatch-sub" class="kpi-sub">0 de 0 despachados</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div id="status-pills" class="status-pills">
+                <button class="pill-btn active" data-status="">Todos <span class="pill-count" id="cnt-Todos">0</span></button>
+                <button class="pill-btn" data-status="Pendiente">Pendiente <span class="pill-count" id="cnt-Pendiente">0</span></button>
+                <button class="pill-btn" data-status="Aprobado">Aprobado <span class="pill-count" id="cnt-Aprobado">0</span></button>
+                <button class="pill-btn" data-status="Despachado">Despachado <span class="pill-count" id="cnt-Despachado">0</span></button>
+              </div>
+              <div class="toolbar-actions">
+                <button id="btn-export-xlsx" class="btn btn-secondary btn-sm">Exportar Excel (.xlsx)</button>
+                <button id="btn-export-csv" class="btn btn-secondary btn-sm">Exportar CSV</button>
+              </div>
+            </div>
+
+            <div class="filters-row">
+              <div class="filter-group search-grow">
+                <label for="filter-search">Buscar pedido, comprador, cédula, teléfono o método de pago</label>
+                <div class="input-icon-wrap">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input id="filter-search" class="input" type="search" placeholder="Ej. DLS-2026, Pago Móvil, María..." />
+                </div>
+              </div>
+              <div class="filter-group">
+                <label for="filter-date-from">Fecha desde</label>
+                <input id="filter-date-from" class="input" type="date" />
+              </div>
+              <div class="filter-group">
+                <label for="filter-date-to">Fecha hasta</label>
+                <input id="filter-date-to" class="input" type="date" />
+              </div>
+              <div class="filter-group">
+                <button id="btn-clear-filters" class="btn btn-ghost btn-sm">Limpiar filtros</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>N.° Pedido</th>
+                    <th>Fecha y Hora</th>
+                    <th>Comprador</th>
+                    <th>Método de Pago</th>
+                    <th>Ítems</th>
+                    <th>Total (USD / Bs.)</th>
+                    <th>Estado</th>
+                    <th style="text-align:right;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-table-body">
+                  <tr><td colspan="8" class="empty-state">Cargando pedidos...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA B: NUEVO PEDIDO · FLUJO GUIADO + NOTA DE ENTREGA / FACTURA -->
+        <section id="view-catalog" class="hidden">
+          <nav class="order-stepper no-print" aria-label="Pasos del pedido">
+            <button id="stepper-1" type="button" class="stepper-item is-active" data-step="1">
+              <span class="stepper-num">1</span>
+              <span class="stepper-label">Datos del Cliente y Pago</span>
+            </button>
+            <span class="stepper-connector" aria-hidden="true"></span>
+            <button id="stepper-2" type="button" class="stepper-item" data-step="2" disabled>
+              <span class="stepper-num">2</span>
+              <span class="stepper-label">Selección de Mercancía</span>
+            </button>
+            <span class="stepper-connector" aria-hidden="true"></span>
+            <button id="stepper-3" type="button" class="stepper-item" data-step="3" disabled>
+              <span class="stepper-num">3</span>
+              <span class="stepper-label">Nota de Entrega / Factura</span>
+            </button>
+          </nav>
+
+          <!-- PASO 1: DATOS DEL CLIENTE + MÉTODO DE PAGO -->
+          <div id="order-step-1" class="step-panel">
+            <div class="card customer-step-card">
+              <div id="step1-preselected-banner" class="preselected-banner hidden">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span id="step1-preselected-text">Tienes productos preseleccionados. Completa los datos del cliente para continuar.</span>
+              </div>
+
+              <div class="customer-step-header">
+                <div>
+                  <span class="step-eyebrow">Paso 1 de 3</span>
+                  <h2>Datos del Cliente y Forma de Pago</h2>
+                  <p>Registra los datos del comprador y selecciona cómo pagará antes de agregar la mercancía.</p>
+                </div>
+              </div>
+
+              <form id="customer-step-form">
+                <div class="field">
+                  <label for="cust-fullname">Nombre y Apellido *</label>
+                  <input id="cust-fullname" class="input" type="text" required autocomplete="name" placeholder="Ej. María Fernanda Ríos" />
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="cust-id-number">Número de Identificación (Cédula / RIF) *</label>
+                    <input id="cust-id-number" class="input" type="text" required placeholder="Ej. V-24.581.902" />
+                  </div>
+                  <div class="field">
+                    <label for="cust-phone">Número Telefónico *</label>
+                    <input id="cust-phone" class="input" type="tel" required autocomplete="tel" placeholder="Ej. +58 412 555 8890" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label>Método y Moneda de Pago *</label>
+                  <div class="payment-grid" id="step1-payment-grid" role="radiogroup" aria-label="Método de pago">
+                    <button type="button" class="payment-option is-selected" data-payment-method="Pago Móvil">
+                      <div class="payment-option-top">
+                        <strong>Pago Móvil</strong>
+                        <span class="payment-tax-chip payment-tax-chip--bs">Bs. · +16% IVA</span>
+                      </div>
+                      <span>Transferencia instantánea en Bolívares (tasa BCV)</span>
+                    </button>
+                    <button type="button" class="payment-option" data-payment-method="Punto de Venta">
+                      <div class="payment-option-top">
+                        <strong>Punto de Venta</strong>
+                        <span class="payment-tax-chip payment-tax-chip--bs">Bs. · +16% IVA</span>
+                      </div>
+                      <span>Tarjeta débito / crédito en Bolívares</span>
+                    </button>
+                    <button type="button" class="payment-option" data-payment-method="Efectivo (Bs.)">
+                      <div class="payment-option-top">
+                        <strong>Efectivo (Bs.)</strong>
+                        <span class="payment-tax-chip payment-tax-chip--bs">Bs. · +16% IVA</span>
+                      </div>
+                      <span>Pago en efectivo en Bolívares</span>
+                    </button>
+                    <button type="button" class="payment-option" data-payment-method="Efectivo (USD)">
+                      <div class="payment-option-top">
+                        <strong>Efectivo (USD $)</strong>
+                        <span class="payment-tax-chip payment-tax-chip--usd">USD · Sin IVA (0%)</span>
+                      </div>
+                      <span>Pago en divisas efectivo (exento de IVA 16%)</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="cust-notes">Observaciones / Dirección de entrega (opcional)</label>
+                  <textarea id="cust-notes" class="textarea" placeholder="Opcional: dirección, referencia de pago o nota adicional..."></textarea>
+                </div>
+
+                <div class="customer-step-actions">
+                  <button id="btn-step1-next" type="submit" class="btn btn-primary">
+                    Continuar a Selección de Mercancía →
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- PASO 2: SELECCIÓN DE MERCANCÍA -->
+          <div id="order-step-2" class="step-panel hidden">
+            <div class="card customer-ribbon">
+              <div class="customer-ribbon-left">
+                <div id="ribbon-cust-avatar" class="customer-ribbon-avatar">CL</div>
+                <div>
+                  <div class="customer-ribbon-eyebrow">Comprador y forma de pago</div>
+                  <strong id="ribbon-cust-name" class="customer-ribbon-name">—</strong>
+                  <div id="ribbon-cust-meta" class="customer-ribbon-meta">ID: — · Tel: —</div>
+                </div>
+              </div>
+              <div class="customer-ribbon-right">
+                <span id="ribbon-payment-badge" class="payment-tax-chip payment-tax-chip--bs">Pago Móvil · +16% IVA</span>
+                <button id="btn-edit-customer" type="button" class="btn btn-secondary btn-sm">
+                  Editar datos
+                </button>
+              </div>
+            </div>
+
+            <div class="catalog-controls">
+              <div id="catalog-categories" class="status-pills"></div>
+              <div class="input-icon-wrap catalog-search-wrap">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="catalog-search" class="input" type="search" placeholder="Buscar producto por nombre o SKU..." />
+              </div>
+            </div>
+
+            <div id="products-grid" class="products-grid products-grid--wide"></div>
+
+            <div id="catalog-checkout-bar" class="checkout-bar">
+              <div class="checkout-bar-info">
+                <strong id="checkout-bar-count">0 productos seleccionados</strong>
+                <span id="checkout-bar-total" class="tabular">Agrega mercancía para generar la Nota de Entrega o Factura</span>
+              </div>
+              <div class="checkout-bar-actions">
+                <button id="btn-step2-back" type="button" class="btn btn-ghost btn-sm">← Datos del cliente</button>
+                <button id="btn-clear-cart" type="button" class="btn btn-ghost btn-sm hidden">Vaciar</button>
+                <button id="btn-goto-invoice" type="button" class="btn btn-primary" disabled>
+                  Ver Nota de Entrega / Factura →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASO 3: NOTA DE ENTREGA / FACTURA -->
+          <div id="order-step-3" class="step-panel hidden">
+            <div class="invoice-controls-bar no-print">
+              <div class="invoice-doc-switch">
+                <span class="invoice-switch-label">Documento:</span>
+                <div class="view-toggle" role="group" aria-label="Tipo de documento">
+                  <button id="btn-doc-nota" type="button" class="view-toggle-btn active" data-doc-type="Nota de Entrega">Nota de Entrega</button>
+                  <button id="btn-doc-factura" type="button" class="view-toggle-btn" data-doc-type="Factura">Factura</button>
+                </div>
+                <select id="inv-payment-select" class="select inv-payment-select" aria-label="Cambiar método de pago">
+                  <option value="Pago Móvil">Pago Móvil (Bs. · +16% IVA)</option>
+                  <option value="Punto de Venta">Punto de Venta (Bs. · +16% IVA)</option>
+                  <option value="Efectivo (Bs.)">Efectivo Bs. (+16% IVA)</option>
+                  <option value="Efectivo (USD)">Efectivo USD $ (Sin IVA)</option>
+                </select>
+              </div>
+              <div id="invoice-top-edit-actions" class="invoice-top-actions">
+                <button id="btn-inv-edit-customer" type="button" class="btn btn-ghost btn-sm">Editar cliente</button>
+                <button id="btn-inv-back-top" type="button" class="btn btn-secondary btn-sm">← Modificar productos</button>
+              </div>
+            </div>
+
+            <div id="invoice-confirmed-banner" class="invoice-confirmed-banner hidden no-print" role="status">
+              <div class="invoice-confirmed-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <strong id="invoice-confirmed-title">Pedido registrado con éxito</strong>
+                <span id="invoice-confirmed-sub">El stock fue descontado automáticamente del inventario y registrado en el Panel Administrativo.</span>
+              </div>
+            </div>
+
+            <!-- DOCUMENTO IMPRIMIBLE: NOTA DE ENTREGA / FACTURA -->
+            <article id="invoice-sheet" class="card invoice-sheet">
+              <header class="invoice-header">
+                <div class="invoice-issuer">
+                  <img src="/assets/logo.png" alt="Logo Mini Market Dalas, C.A." class="invoice-logo-img" />
+                  <div>
+                    <div class="invoice-issuer-name">Mini Market Dalas, C.A.</div>
+                    <div class="invoice-issuer-sub">Repostería &amp; Confitería · RIF: J-50904908-3</div>
+                    <div class="invoice-issuer-detail">Calle Real del Prado de María, Edif. 5 de Julio, PB, Local A, Urb. Santa Rosa, Caracas</div>
+                    <div class="invoice-issuer-detail">Teléfono / WhatsApp: +58 416-2129010</div>
+                  </div>
+                </div>
+
+                <div class="invoice-doc-meta">
+                  <div id="inv-doc-heading" class="invoice-doc-heading">NOTA DE ENTREGA</div>
+                  <div class="invoice-doc-row">
+                    <span>N.° Documento:</span>
+                    <strong id="inv-doc-code" class="mono">BORRADOR</strong>
+                  </div>
+                  <div class="invoice-doc-row">
+                    <span>Fecha de emisión:</span>
+                    <span id="inv-doc-date" class="tabular">—</span>
+                  </div>
+                  <div class="invoice-doc-row">
+                    <span>Tasa BCV:</span>
+                    <strong id="inv-doc-bcv" class="tabular">Bs. — / $</strong>
+                  </div>
+                  <div class="invoice-doc-status-wrap">
+                    <span id="inv-doc-status" class="status-badge status-Pendiente">
+                      <span class="status-dot"></span>Vista previa · Sin confirmar
+                    </span>
+                  </div>
+                </div>
+              </header>
+
+              <section class="invoice-buyer-box">
+                <div class="invoice-section-label">Datos del Comprador y Pago</div>
+                <div class="invoice-buyer-grid invoice-buyer-grid--4">
+                  <div class="invoice-buyer-field">
+                    <span>Nombre y Apellido</span>
+                    <strong id="inv-buyer-name">—</strong>
+                  </div>
+                  <div class="invoice-buyer-field">
+                    <span>N.° de Identificación</span>
+                    <strong id="inv-buyer-id" class="mono">—</strong>
+                  </div>
+                  <div class="invoice-buyer-field">
+                    <span>Teléfono</span>
+                    <strong id="inv-buyer-phone" class="tabular">—</strong>
+                  </div>
+                  <div class="invoice-buyer-field">
+                    <span>Método de Pago</span>
+                    <strong id="inv-buyer-payment">—</strong>
+                  </div>
+                </div>
+                <div id="inv-buyer-notes-wrap" class="invoice-buyer-notes hidden">
+                  <span>Observaciones / Entrega:</span>
+                  <p id="inv-buyer-notes"></p>
+                </div>
+              </section>
+
+              <section class="invoice-items-section">
+                <div class="invoice-section-label">Detalle de Mercancía</div>
+                <div class="invoice-table-wrap">
+                  <table class="data-table invoice-table">
+                    <thead>
+                      <tr>
+                        <th>SKU</th>
+                        <th>Mercancía / Descripción</th>
+                        <th style="text-align:center;">Cant.</th>
+                        <th style="text-align:right;">Precio Unit.</th>
+                        <th style="text-align:right;">Subtotal</th>
+                        <th class="invoice-col-action no-print" style="text-align:right;"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="invoice-items-body"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="invoice-totals-row">
+                <div class="invoice-legal-note">
+                  <strong>Condiciones fiscales y de entrega</strong>
+                  <p id="invoice-tax-explanation">
+                    Pagos en Bolívares (Punto de Venta, Pago Móvil o Efectivo Bs.) incluyen 16% de IVA calculado a la tasa oficial BCV del día. Pagos en Efectivo USD están exentos de IVA (0%).
+                  </p>
+                </div>
+
+                <div class="invoice-totals-box tabular">
+                  <div class="total-row">
+                    <span>Subtotal neto</span>
+                    <div class="total-dual">
+                      <strong id="summary-subtotal">$0.00</strong>
+                      <small id="summary-subtotal-bs">Bs. 0,00</small>
+                    </div>
+                  </div>
+                  <div class="total-row">
+                    <span id="summary-tax-label">IVA (16% · Pago en Bs.)</span>
+                    <div class="total-dual">
+                      <strong id="summary-tax">$0.00</strong>
+                      <small id="summary-tax-bs">Bs. 0,00</small>
+                    </div>
+                  </div>
+                  <div class="total-row grand">
+                    <span id="summary-total-label">Total a Pagar</span>
+                    <div class="total-dual">
+                      <span id="summary-total">$0.00</span>
+                      <small id="summary-total-bs" class="total-bs-secondary">Bs. 0,00</small>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <footer class="invoice-signatures">
+                <div class="signature-block">
+                  <div class="signature-line"></div>
+                  <span>Entregado por · Mini Market Dalas, C.A.</span>
+                </div>
+                <div class="signature-block">
+                  <div class="signature-line"></div>
+                  <span>Recibido conforme · <span id="inv-sign-buyer">Cliente</span></span>
+                </div>
+              </footer>
+            </article>
+
+            <div id="invoice-preview-actions" class="invoice-footer-actions no-print">
+              <button id="btn-inv-back-products" type="button" class="btn btn-secondary">
+                ← Agregar / Modificar Productos
+              </button>
+              <button id="btn-submit-order" type="button" class="btn btn-primary">
+                Confirmar Pedido y Emitir Documento
+              </button>
+            </div>
+
+            <div id="invoice-confirmed-actions" class="invoice-footer-actions hidden no-print">
+              <button id="btn-print-invoice" type="button" class="btn btn-secondary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Imprimir / Guardar PDF
+              </button>
+              <button id="btn-new-order-flow" type="button" class="btn btn-secondary">
+                + Crear Nuevo Pedido
+              </button>
+              <button id="btn-invoice-goto-dashboard" type="button" class="btn btn-primary">
+                Ver en Panel Administrativo →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA C: PRODUCTOS DISPONIBLES / INVENTARIO + GESTIÓN DE CATÁLOGO -->
+        <section id="view-inventory" class="hidden">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Productos Disponibles</span>
+                <span class="kpi-icon kpi-icon--emerald" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                </span>
+              </div>
+              <div id="inv-kpi-available" class="kpi-value tabular">0</div>
+              <div class="kpi-progress-track" aria-hidden="true">
+                <div id="inv-kpi-availability-bar" class="kpi-progress-fill"></div>
+              </div>
+              <div id="inv-kpi-available-sub" class="kpi-sub">Productos con stock &gt; 0</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Unidades en Stock</span>
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </span>
+              </div>
+              <div id="inv-kpi-units" class="kpi-value tabular">0</div>
+              <div id="inv-kpi-units-sub" class="kpi-sub">Existencias totales disponibles</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Valor de Inventario</span>
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </span>
+              </div>
+              <div id="inv-kpi-value" class="kpi-value tabular">$0.00</div>
+              <div id="inv-kpi-value-sub" class="kpi-sub tabular">Bs. 0,00 a tasa BCV</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Stock Bajo (≤ 10 uds.)</span>
+                <span class="kpi-icon kpi-icon--amber" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </span>
+              </div>
+              <div id="inv-kpi-low-stock" class="kpi-value tabular">0</div>
+              <div id="inv-kpi-low-stock-sub" class="kpi-sub">Productos próximos a reposición</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div id="inventory-categories" class="status-pills"></div>
+              <div class="toolbar-actions">
+                <button id="btn-inv-low-stock" type="button" class="pill-btn inv-filter-toggle" aria-pressed="false">
+                  Solo stock bajo
+                </button>
+                <button id="btn-inv-show-oos" type="button" class="pill-btn inv-filter-toggle" aria-pressed="false">
+                  Incluir agotados
+                </button>
+                <div class="view-toggle" role="group" aria-label="Modo de visualización">
+                  <button id="inv-view-table" type="button" class="view-toggle-btn active" data-inv-mode="table">Tabla</button>
+                  <button id="inv-view-cards" type="button" class="view-toggle-btn" data-inv-mode="cards">Tarjetas</button>
+                </div>
+                <button id="btn-inv-new-product" type="button" class="btn btn-primary btn-sm">
+                  + Nuevo Producto
+                </button>
+              </div>
+            </div>
+
+            <div class="filters-row">
+              <div class="filter-group search-grow">
+                <label for="inventory-search">Buscar producto, SKU o descripción</label>
+                <div class="input-icon-wrap">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input id="inventory-search" class="input" type="search" placeholder="Ej. Chocolate, Harina, DLS-0001..." />
+                </div>
+              </div>
+              <div class="filter-group">
+                <label for="inventory-sort">Ordenar por</label>
+                <select id="inventory-sort" class="select">
+                  <option value="name_asc">Nombre (A–Z)</option>
+                  <option value="stock_asc">Stock: menor a mayor</option>
+                  <option value="stock_desc">Stock: mayor a menor</option>
+                  <option value="price_desc">Precio: mayor a menor</option>
+                  <option value="value_desc">Valor inventario: mayor a menor</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <button id="btn-inv-clear-filters" type="button" class="btn btn-ghost btn-sm">Limpiar filtros</button>
+              </div>
+            </div>
+
+            <div id="inventory-table-wrap" class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>SKU</th>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th>Precio (USD / Bs.)</th>
+                    <th>Stock</th>
+                    <th>Estado</th>
+                    <th>Valor Stock</th>
+                    <th style="text-align:right;">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-table-body">
+                  <tr><td colspan="8" class="empty-state">Cargando inventario...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div id="inventory-cards-wrap" class="inventory-cards-wrap hidden">
+              <div id="inventory-cards-grid" class="products-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA D: REPORTES Y EXPORTACIÓN -->
+        <section id="view-integration" class="hidden">
+          <div class="export-cards-grid">
+            <div class="card export-card">
+              <div class="export-card-top">
+                <div class="export-card-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+                </div>
+                <div>
+                  <h3>Reporte Completo en Excel (.xlsx)</h3>
+                  <p>
+                    Descarga un archivo de Excel con dos hojas listas para tu contabilidad:
+                    resumen de ventas en USD y Bolívares (con método de pago, IVA y tasa BCV) y detalle de mercancía.
+                  </p>
+                </div>
+              </div>
+              <div class="export-card-meta">
+                <span class="export-format-note">2 hojas · Pedidos_Dalas + Detalle_Mercancia</span>
+                <button id="btn-int-xlsx" class="btn btn-primary btn-sm">Descargar Excel (.xlsx)</button>
+              </div>
+            </div>
+
+            <div class="card export-card">
+              <div class="export-card-top">
+                <div class="export-card-icon export-card-icon--gold" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </div>
+                <div>
+                  <h3>Archivo Universal CSV (.csv)</h3>
+                  <p>
+                    Exportación ligera en formato UTF-8 lista para abrir en Excel, Google Sheets o enviar a tu contador.
+                  </p>
+                </div>
+              </div>
+              <div class="export-card-meta">
+                <span class="export-format-note">UTF-8 compatible con Excel y Sheets</span>
+                <button id="btn-int-csv" class="btn btn-secondary btn-sm">Descargar CSV (.csv)</button>
+              </div>
+            </div>
+          </div>
+
+          <details class="tech-accordion">
+            <summary class="tech-accordion-summary">
+              <div class="tech-summary-left">
+                <div class="tech-summary-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <div>
+                  <div class="tech-summary-title">Integración técnica avanzada (API REST)</div>
+                  <div class="tech-summary-sub">Llave API JSON, OpenAPI 3.0 y consola de prueba</div>
+                </div>
+              </div>
+              <div class="tech-summary-right">
+                <span class="tech-badge">Opcional · TI</span>
+                <svg class="tech-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </summary>
+
+            <div class="tech-accordion-body">
+              <div class="integration-grid">
+                <div class="card section-card">
+                  <h3>API REST JSON</h3>
+                  <p class="desc">Consulta pedidos, inventario disponible y tasa oficial BCV desde sistemas contables externos.</p>
+                  <div class="field">
+                    <label>Llave API (Header: <code class="mono">X-API-Key</code>)</label>
+                    <div class="api-key-box">
+                      <code id="erp-api-key">dalas_api_...</code>
+                      <button id="btn-copy-apikey" class="btn btn-xs btn-secondary">Copiar</button>
+                    </div>
+                  </div>
+                  <div class="integration-actions">
+                    <a href="/api/v1/openapi.json" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Ver OpenAPI 3.0</a>
+                  </div>
+                  <h4 class="section-subheading">Endpoints Disponibles</h4>
+                  <div id="api-endpoints-list" class="endpoint-list"></div>
+                </div>
+
+                <div class="card section-card">
+                  <h3>Consola API en Vivo</h3>
+                  <p class="desc">Verifica las respuestas JSON directamente contra el servidor.</p>
+                  <div class="code-console">
+                    <div class="console-header">
+                      <span id="console-endpoint-label" class="mono">GET /api/v1/exchange-rate</span>
+                      <span id="console-status-label" class="console-status-pill">Listo</span>
+                    </div>
+                    <pre id="console-json-output" class="console-body">Haz clic en "Probar" en cualquier endpoint...</pre>
+                  </div>
+                  <div class="curl-bar">
+                    <code id="console-curl-cmd">curl -H "X-API-Key: ..." ...</code>
+                    <button id="btn-copy-curl" class="btn btn-secondary btn-xs">Copiar cURL</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       3. DRAWER DE DETALLE DE PEDIDO
+       =================================================================== -->
+  <div id="order-drawer-backdrop" class="backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-order-code">
+    <aside class="drawer">
+      <div class="drawer-header">
+        <div>
+          <strong id="drawer-order-code" class="mono drawer-code">DLS-2026-0001</strong>
+          <div id="drawer-order-date" class="drawer-date"></div>
+        </div>
+        <button id="btn-close-drawer" class="btn btn-ghost btn-sm" aria-label="Cerrar panel de detalle">✕ Cerrar</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+      <div id="drawer-footer" class="drawer-footer"></div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================
+       4. MODAL: CREAR / EDITAR PRODUCTO
+       =================================================================== -->
+  <div id="product-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header-row">
+        <div>
+          <h3 id="product-modal-title">Nuevo Producto</h3>
+          <span id="product-modal-sub">Agrega un producto al catálogo de Mini Market Dalas, C.A.</span>
+        </div>
+        <button id="btn-close-product-modal" type="button" class="btn btn-ghost btn-sm" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form id="product-form">
+        <input id="prod-id" type="hidden" />
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="prod-name">Nombre del producto *</label>
+            <input id="prod-name" class="input" type="text" required placeholder="Ej. Cobertura de Chocolate 1kg" />
+          </div>
+          <div class="field">
+            <label for="prod-sku">Código SKU (opcional)</label>
+            <input id="prod-sku" class="input mono" type="text" placeholder="Automático (ej. DLS-0001)" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="prod-category">Categoría *</label>
+            <input id="prod-category" class="input" list="dalas-categories" required placeholder="Ej. Repostería" />
+            <datalist id="dalas-categories">
+              <option value="Repostería"></option>
+              <option value="Confitería"></option>
+              <option value="Chocolatería"></option>
+              <option value="Insumos de Repostería"></option>
+              <option value="Empaques y Decoración"></option>
+              <option value="Golosinas"></option>
+              <option value="Bebidas"></option>
+              <option value="Mini Market"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="prod-unit">Unidad de venta *</label>
+            <select id="prod-unit" class="select">
+              <option value="Unidad">Unidad</option>
+              <option value="Paquete">Paquete</option>
+              <option value="Caja">Caja</option>
+              <option value="Kg">Kilogramo (Kg)</option>
+              <option value="Gramo">Gramo (g)</option>
+              <option value="Litro">Litro (L)</option>
+              <option value="Docena">Docena</option>
+              <option value="Bandeja">Bandeja</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="prod-price">Precio Unitario (USD $) *</label>
+            <input id="prod-price" class="input tabular" type="number" min="0" step="0.01" required placeholder="0.00" />
+            <small id="prod-price-bs-preview" class="field-hint tabular">Equivalente BCV: Bs. 0,00</small>
+          </div>
+          <div class="field">
+            <label for="prod-stock">Stock Disponible *</label>
+            <input id="prod-stock" class="input tabular" type="number" min="0" step="1" required placeholder="0" />
+            <small class="field-hint">Solo productos con stock &gt; 0 aparecen como disponibles</small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="prod-desc">Descripción / Marca (opcional)</label>
+          <textarea id="prod-desc" class="textarea" placeholder="Ej. Presentación profesional para repostería, marca..."></textarea>
+        </div>
+
+        <div class="modal-actions modal-actions--split">
+          <button id="btn-delete-product" type="button" class="btn btn-danger-ghost btn-sm hidden">
+            Eliminar producto
+          </button>
+          <div style="display:flex; gap:10px; margin-left:auto;">
+            <button id="btn-cancel-product" type="button" class="btn btn-secondary">Cancelar</button>
+            <button id="btn-save-product" type="submit" class="btn btn-primary">Guardar Producto</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       5. MODAL: TASA OFICIAL BCV DEL DÍA
+       =================================================================== -->
+  <div id="bcv-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bcv-modal-title">
+    <div class="modal-card">
+      <div class="modal-header-row">
+        <div>
+          <h3 id="bcv-modal-title">Tasa Oficial BCV (USD / Bs.)</h3>
+          <span>Sincronización automática con la tasa oficial del día</span>
+        </div>
+        <button id="btn-close-bcv-modal" type="button" class="btn btn-ghost btn-sm" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="bcv-modal-summary">
+        <div class="bcv-modal-rate tabular" id="bcv-modal-rate-val">Bs. —</div>
+        <div class="bcv-modal-meta" id="bcv-modal-source">Fuente: —</div>
+        <div class="bcv-modal-meta" id="bcv-modal-updated">Última actualización: —</div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-bottom:18px;">
+        <button id="btn-bcv-sync-now" type="button" class="btn btn-primary btn-block">
+          Sincronizar ahora con API BCV
+        </button>
+      </div>
+
+      <div id="bcv-manual-section" class="bcv-manual-section">
+        <div class="divider">o fijar tasa manualmente (solo si el BCV no responde)</div>
+        <form id="bcv-manual-form" class="bcv-manual-row">
+          <input id="bcv-manual-input" class="input tabular" type="number" min="0.01" step="0.0001" placeholder="Ej. 52.45" required />
+          <button type="submit" class="btn btn-secondary btn-sm">Aplicar</button>
+        </form>
+        <button id="btn-bcv-auto-mode" type="button" class="demo-secondary-link hidden" style="margin-top:8px;">
+          Volver a actualización automática del BCV
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Application scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/catalog.js"></script>
+  <script src="/js/inventory.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/integration.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
