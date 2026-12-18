@@ -1,14 +1,17 @@
 """Resilient BCV (Banco Central de Venezuela) USD/VES exchange rate service.
 
-Cascades across public no-key JSON APIs (ve.dolarapi.com -> pydolarve -> open.er-api)
-with TTL caching, automatic periodic background polling so rate changes at BCV
-propagate immediately via SSE, and optional admin manual override.
+Reads the official USD rate directly from bcv.org.ve as primary source and falls
+back to public no-key JSON APIs (ve.dolarapi.com -> open.er-api) with TTL caching,
+automatic periodic background polling via SSE, and optional admin manual override.
 """
 from datetime import datetime, timezone
 import json
+import re
+import ssl
 import threading
 import time
 from typing import Any, Dict, Optional
+from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 from backend import config, events
@@ -30,21 +33,101 @@ def _iso_now() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
-def _http_get_json(url: str, timeout: float = 8.0) -> Any:
+def _http_get_text(url: str, timeout: float = 8.0, accept: str = "application/json", allow_insecure_ssl: bool = False) -> str:
     req = Request(
         url,
         headers={
-            "Accept": "application/json",
-            "User-Agent": "MiniMarketDalas/1.0 (+https://minimarketdalas.ve)",
+            "Accept": accept,
+            "User-Agent": "Mozilla/5.0 (compatible; MiniMarketDalas/1.0)",
         },
         method="GET",
     )
-    with urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    try:
+        with urlopen(req, timeout=timeout) as resp:
+            return resp.read().decode("utf-8", errors="ignore")
+    except (ssl.SSLError, URLError) as exc:
+        if not allow_insecure_ssl:
+            raise
+        reason = getattr(exc, "reason", exc)
+        if not isinstance(reason, ssl.SSLError) and "CERTIFICATE_VERIFY_FAILED" not in str(exc):
+            raise
+        ctx = ssl.create_default_context()
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+        with urlopen(req, timeout=timeout, context=ctx) as resp:
+            return resp.read().decode("utf-8", errors="ignore")
+
+
+def _http_get_json(url: str, timeout: float = 8.0) -> Any:
+    return json.loads(_http_get_text(url, timeout=timeout, accept="application/json"))
+
+
+def _parse_ve_decimal(raw: str) -> float:
+    """Parse Venezuelan formatted decimals such as '947,40280000' or '1.011,4472'."""
+    cleaned = raw.strip().replace(" ", "")
+    if "," in cleaned and "." in cleaned:
+        cleaned = cleaned.replace(".", "").replace(",", ".")
+    elif "," in cleaned:
+        cleaned = cleaned.replace(",", ".")
+    return float(cleaned)
+
+
+def _fetch_from_bcv_official() -> Optional[Dict[str, Any]]:
+    """Read the official USD rate directly from the Banco Central de Venezuela website."""
+    html = _http_get_text(
+        "https://www.bcv.org.ve/",
+        timeout=10.0,
+        accept="text/html,application/xhtml+xml",
+        allow_insecure_ssl=True,
+    )
+    match = re.search(
+        r'id=["\']dolar["\'].*?<strong[^>]*>\s*([0-9][0-9.,]*)\s*</strong>',
+        html,
+        re.IGNORECASE | re.DOTALL,
+    )
+    if not match:
+        match = re.search(
+            r'>\s*USD\s*<.*?<strong[^>]*>\s*([0-9][0-9.,]*)\s*</strong>',
+            html,
+            re.IGNORECASE | re.DOTALL,
+        )
+    if not match:
+        return None
+
+    rate = round(_parse_ve_decimal(match.group(1)), 4)
+    if rate <= 0:
+        return None
+
+    source = "BCV Oficial (bcv.org.ve)"
+    fv_match = re.search(
+        r"Fecha\s+Valor\s*:.*?<span[^>]*>(.*?)</span>",
+        html,
+        re.IGNORECASE | re.DOTALL,
+    )
+    if fv_match:
+        fv_text = re.sub(r"<[^>]+>", "", fv_match.group(1))
+        fv_text = re.sub(r"\s+", " ", fv_text).strip()
+        if fv_text:
+            source = f"BCV Oficial (bcv.org.ve) · Fecha Valor: {fv_text}"
+
+    return {
+        "rate": rate,
+        "source": source,
+        "updated_at": _iso_now(),
+        "live": True,
+    }
 
 
 def _fetch_from_providers() -> Optional[Dict[str, Any]]:
-    # Provider 1: DolarAPI Venezuela (CDN-backed official BCV JSON, no key required)
+    # Provider 1: Direct official Banco Central de Venezuela website (exact real-time rate)
+    try:
+        official = _fetch_from_bcv_official()
+        if official and official["rate"] > 0:
+            return official
+    except Exception:
+        pass
+
+    # Provider 2: DolarAPI Venezuela (CDN-backed official BCV JSON fallback)
     try:
         data = _http_get_json("https://ve.dolarapi.com/v1/dolares/oficial")
         val = data.get("promedio") or data.get("venta") or data.get("compra")
@@ -54,21 +137,6 @@ def _fetch_from_providers() -> Optional[Dict[str, Any]]:
                 "rate": rate,
                 "source": "BCV Oficial · DolarAPI",
                 "updated_at": data.get("fechaActualizacion") or _iso_now(),
-                "live": True,
-            }
-    except Exception:
-        pass
-
-    # Provider 2: PyDolarVE official BCV endpoint
-    try:
-        data = _http_get_json("https://pydolarve.org/api/v2/dollar?monitor=bcv")
-        val = data.get("price") or (data.get("monitors") or {}).get("bcv", {}).get("price")
-        rate = round(float(val), 4)
-        if rate > 0:
-            return {
-                "rate": rate,
-                "source": "BCV Oficial · PyDolarVE",
-                "updated_at": data.get("last_update") or _iso_now(),
                 "live": True,
             }
     except Exception:

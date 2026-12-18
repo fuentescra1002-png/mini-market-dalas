@@ -25,7 +25,13 @@ App.bcv = {
     }
     const modalRate = document.getElementById("bcv-modal-rate-val");
     if (modalRate) {
-      modalRate.textContent = `${App.fmt.bs(this.rate)} por 1 USD`;
+      const rateExact =
+        "Bs. " +
+        Number(this.rate || 0).toLocaleString("es-VE", {
+          minimumFractionDigits: 4,
+          maximumFractionDigits: 4,
+        });
+      modalRate.textContent = `${rateExact} por 1 USD`;
       document.getElementById("bcv-modal-source").textContent = `Fuente: ${this.source}`;
       document.getElementById("bcv-modal-updated").textContent = `Última actualización: ${App.fmt.dateTime(this.updated_at)}`;
       const autoBtn = document.getElementById("btn-bcv-auto-mode");
