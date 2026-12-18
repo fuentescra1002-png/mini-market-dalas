@@ -22,6 +22,8 @@ App.catalogModule = {
     notes: "",
   },
   confirmedOrder: null,
+  sourceQuoteId: null,
+  sourceQuoteCode: null,
 
   async load() {
     if (!this.initialized) {
@@ -92,6 +94,8 @@ App.catalogModule = {
 
   startNewOrder() {
     this.confirmedOrder = null;
+    this.sourceQuoteId = null;
+    this.sourceQuoteCode = null;
     this.cart = {};
     this.customer = { fullName: "", idNumber: "", phone: "", notes: "" };
     this.docType = "Nota de Entrega";
@@ -110,6 +114,70 @@ App.catalogModule = {
     this._renderCheckoutBar();
     this._syncStepUI();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  },
+
+  async loadFromQuote(quote) {
+    if (!quote) return;
+    if (!this.initialized) {
+      this._bindEvents();
+      this.initialized = true;
+    }
+
+    // Fetch latest products so we validate live stock accurately
+    const res = await App.api.get("/api/v1/products");
+    this.products = res.data || [];
+    this.categories = ["Todos", ...((res.meta && res.meta.categories) || [])];
+
+    this.confirmedOrder = null;
+    this.sourceQuoteId = quote.id || null;
+    this.sourceQuoteCode = quote.quoteCode || null;
+    this.docType = "Nota de Entrega";
+    this.paymentMethod =
+      App.PAYMENT_RULES[quote.paymentMethod] ? quote.paymentMethod : "Pago Móvil";
+    this.customer = {
+      fullName: (quote.customer && quote.customer.fullName) || "",
+      idNumber: (quote.customer && quote.customer.idNumber) || "",
+      phone: (quote.customer && quote.customer.phone) || "",
+      notes: (quote.customer && quote.customer.notes) || "",
+    };
+
+    const nextCart = {};
+    const warnings = [];
+    (quote.items || []).forEach((item) => {
+      const prod = this.products.find(
+        (p) => String(p.id) === String(item.productId) || (item.sku && p.sku === item.sku)
+      );
+      const qty = Number(item.quantity || 0);
+      if (!prod) {
+        warnings.push(`${item.productName || "Producto"} ya no existe en inventario.`);
+        return;
+      }
+      const stock = Number(prod.stock || 0);
+      if (stock <= 0) {
+        warnings.push(`${prod.name} está agotado actualmente.`);
+        return;
+      }
+      if (qty > stock) {
+        nextCart[String(prod.id)] = stock;
+        warnings.push(`${prod.name}: ajustado a stock disponible (${stock} uds.).`);
+      } else if (qty > 0) {
+        nextCart[String(prod.id)] = qty;
+      }
+    });
+
+    this.cart = nextCart;
+    const hasItems = this._getCartEntries().length > 0;
+    this.step = this._hasValidCustomer() ? (hasItems ? 3 : 2) : 1;
+
+    await App.navigate("catalog");
+    if (warnings.length > 0) {
+      App.toast(warnings[0], "error");
+    } else {
+      App.toast(
+        `Cotización ${this.sourceQuoteCode || ""} cargada en Nuevo Pedido. Revisa y confirma.`,
+        "success"
+      );
+    }
   },
 
   async addToCartAndOpen(productId) {
@@ -696,6 +764,16 @@ App.catalogModule = {
     document.getElementById("invoice-preview-actions").classList.toggle("hidden", isConfirmed);
     document.getElementById("invoice-confirmed-actions").classList.toggle("hidden", !isConfirmed);
 
+    const quoteOriginBanner = document.getElementById("invoice-quote-origin-banner");
+    if (quoteOriginBanner) {
+      const showOrigin = !isConfirmed && Boolean(this.sourceQuoteCode);
+      quoteOriginBanner.classList.toggle("hidden", !showOrigin);
+      if (showOrigin) {
+        document.getElementById("invoice-quote-origin-text").textContent =
+          `Datos cargados desde la Cotización ${this.sourceQuoteCode}. Revisa los detalles y confirma el pedido para descontar stock.`;
+      }
+    }
+
     const banner = document.getElementById("invoice-confirmed-banner");
     banner.classList.toggle("hidden", !isConfirmed);
     if (isConfirmed) {
@@ -730,6 +808,9 @@ App.catalogModule = {
     btn.textContent = "Emitiendo documento...";
 
     try {
+      const notesWithQuote = this.sourceQuoteCode
+        ? [this.customer.notes, `Origen: Cotización ${this.sourceQuoteCode}`].filter(Boolean).join(" · ")
+        : this.customer.notes;
       const payload = {
         customer_name: this.customer.fullName,
         customer_company: this.customer.fullName,
@@ -739,14 +820,20 @@ App.catalogModule = {
         customer_phone: this.customer.phone,
         payment_method: this.paymentMethod,
         payment_currency: rule.currency,
-        notes: this.customer.notes,
+        notes: notesWithQuote,
         source: this.docType,
         items,
       };
       const res = await App.api.post("/api/v1/orders", payload);
       const created = res.data;
 
+      if (this.sourceQuoteId && App.quotesModule && App.quotesModule.markConverted) {
+        App.quotesModule.markConverted(this.sourceQuoteId, created.order_code);
+      }
+
       this.confirmedOrder = created;
+      this.sourceQuoteId = null;
+      this.sourceQuoteCode = null;
       this.cart = {};
       await this.refreshProducts();
       if (App.inventoryModule && App.inventoryModule.refreshBadge) {

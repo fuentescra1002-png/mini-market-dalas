@@ -16,76 +16,16 @@
        1. PANTALLA DE INICIO DE SESIÓN (ACCESO PRIVADO DE PRODUCCIÓN)
        =================================================================== -->
   <section id="login-view" class="login-screen">
-    <aside class="login-brand-panel">
-      <div class="login-brand-top">
-        <div class="brand-mark">
-          <img src="/assets/logo.png" alt="Logo Mini Market Dalas, C.A." class="brand-logo-img brand-logo-img--lg" />
-          <div>
-            <div class="brand-title">Mini Market Dalas, C.A.</div>
-            <div class="brand-sub">Repostería &amp; Confitería · RIF J-50904908-3</div>
-          </div>
-        </div>
-
-        <div class="login-hero">
-          <div class="login-eyebrow">Sistema Administrativo &amp; Ventas</div>
-          <h1>Gestión comercial en USD y Bolívares, conectada a la tasa oficial del BCV.</h1>
-          <p>
-            Registra pedidos paso a paso, emite Notas de Entrega o Facturas listas para imprimir,
-            aplica el 16% de IVA automáticamente en pagos en Bolívares y controla tu inventario en tiempo real.
-          </p>
-
-          <div class="feature-list">
-            <div class="feature-item">
-              <div class="feature-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v12"/><path d="M15 9.5a3 3 0 0 0-3-2.5 2.5 2.5 0 0 0 0 5 2.5 2.5 0 0 1 0 5 3 3 0 0 1-3-2.5"/></svg>
-              </div>
-              <div>
-                <strong>Tasa Oficial BCV en Tiempo Real</strong>
-                <span>Sincronización automática USD / Bolívares en catálogo, inventario y documentos fiscales.</span>
-              </div>
-            </div>
-            <div class="feature-item">
-              <div class="feature-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              </div>
-              <div>
-                <strong>Notas de Entrega / Facturas + IVA Inteligente</strong>
-                <span>Punto de Venta, Pago Móvil y Efectivo con cálculo automático de IVA 16% solo en pagos en Bs.</span>
-              </div>
-            </div>
-            <div class="feature-item">
-              <div class="feature-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-              </div>
-              <div>
-                <strong>Inventario y Descuento Automático de Stock</strong>
-                <span>Crea y actualiza tus productos de repostería y confitería con control de existencias al instante.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="login-brand-footer">
-        <span>Calle Real del Prado de María, PB, Local A</span>
-        <span>Tel: +58 416-2129010</span>
-        <span>RIF: J-50904908-3</span>
-      </div>
-    </aside>
-
     <main class="login-form-panel">
-      <div class="mobile-login-brand brand-mark">
-        <img src="/assets/logo.png" alt="Logo Mini Market Dalas, C.A." class="brand-logo-img" />
+      <div class="login-centered-brand">
+        <img src="/assets/logo.png" alt="Logo Mini Market Dalas, C.A." class="brand-logo-img brand-logo-img--lg" />
         <div>
-          <div class="brand-title">Mini Market Dalas, C.A.</div>
-          <div class="brand-sub" style="color:var(--text-muted);">Repostería &amp; Confitería</div>
+          <div class="login-centered-title">Mini Market Dalas, C.A.</div>
+          <div class="login-centered-sub">Repostería &amp; Confitería · RIF J-50904908-3</div>
         </div>
       </div>
 
       <div class="login-card">
-        <div class="login-card-logo">
-          <img src="/assets/logo.png" alt="Mini Market Dalas, C.A." />
-        </div>
         <h2>Iniciar Sesión</h2>
         <p class="subtitle">Acceso exclusivo para el personal autorizado de Mini Market Dalas, C.A.</p>
 
@@ -104,10 +44,6 @@
             Ingresar al Sistema
           </button>
         </form>
-
-        <div class="login-footer-meta">
-          <span>Mini Market Dalas, C.A. · RIF J-50904908-3</span>
-        </div>
       </div>
     </main>
   </section>
@@ -131,6 +67,12 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
           <span>Panel Administrativo</span>
           <span id="nav-pending-badge" class="nav-badge">0</span>
+        </button>
+
+        <button id="nav-quotes" class="nav-item" data-view="quotes" title="Cotizaciones / Presupuestos antes del pedido">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+          <span>Cotizaciones</span>
+          <span id="nav-quotes-badge" class="nav-badge hidden">0</span>
         </button>
 
         <button id="nav-catalog" class="nav-item" data-view="catalog" title="Nuevo Pedido / Nota de Entrega y Factura">
@@ -170,7 +112,7 @@
       <header class="topbar">
         <div class="topbar-left">
           <h1 id="topbar-title">Panel Administrativo</h1>
-          <p id="topbar-subtitle">Control de pedidos, ventas en USD/Bs. y tasa oficial BCV</p>
+          <p id="topbar-subtitle">Resumen de ventas, pedidos y operación diaria · Mini Market Dalas, C.A.</p>
         </div>
         <div class="topbar-right">
           <div class="bcv-pill" id="bcv-rate-pill" title="Tasa oficial BCV USD/VES — clic para detalles o actualizar">
@@ -471,6 +413,11 @@
               </div>
             </div>
 
+            <div id="invoice-quote-origin-banner" class="quote-origin-banner hidden no-print" role="status">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><polyline points="9 14 11 16 15 12"/></svg>
+              <span id="invoice-quote-origin-text">Datos cargados desde la Cotización.</span>
+            </div>
+
             <div id="invoice-confirmed-banner" class="invoice-confirmed-banner hidden no-print" role="status">
               <div class="invoice-confirmed-icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -750,6 +697,392 @@
           </div>
         </section>
 
+        <!-- VISTA E: COTIZACIONES / PRESUPUESTOS -->
+        <section id="view-quotes" class="hidden">
+          <div class="quotes-header-bar no-print">
+            <div class="quotes-tabs" role="tablist" aria-label="Secciones de cotizaciones">
+              <button id="quotes-tab-builder" type="button" class="quotes-tab-btn active" role="tab">
+                Nueva Cotización
+              </button>
+              <button id="quotes-tab-history" type="button" class="quotes-tab-btn" role="tab">
+                Cotizaciones Guardadas
+                <span id="quotes-tab-history-count" class="quotes-tab-count">0</span>
+              </button>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span class="quote-no-stock-note">No descuenta inventario hasta pasar a pedido</span>
+              <button id="btn-quotes-new-top" type="button" class="btn btn-secondary btn-sm">+ Nueva Cotización</button>
+            </div>
+          </div>
+
+          <!-- SUB-PANEL 1: CREAR / VER COTIZACIÓN -->
+          <div id="quotes-builder-panel">
+            <nav id="quote-stepper" class="order-stepper no-print" aria-label="Pasos de la cotización">
+              <button id="quote-stepper-1" type="button" class="stepper-item is-active" data-step="1">
+                <span class="stepper-num">1</span>
+                <span class="stepper-label">Datos del Cliente</span>
+              </button>
+              <span class="stepper-connector" aria-hidden="true"></span>
+              <button id="quote-stepper-2" type="button" class="stepper-item" data-step="2" disabled>
+                <span class="stepper-num">2</span>
+                <span class="stepper-label">Productos a Cotizar</span>
+              </button>
+              <span class="stepper-connector" aria-hidden="true"></span>
+              <button id="quote-stepper-3" type="button" class="stepper-item" data-step="3" disabled>
+                <span class="stepper-num">3</span>
+                <span class="stepper-label">Cotización / Presupuesto</span>
+              </button>
+            </nav>
+
+            <!-- PASO 1: DATOS DEL CLIENTE PARA COTIZACIÓN -->
+            <div id="quote-step-1" class="step-panel">
+              <div class="card customer-step-card">
+                <div class="customer-step-header">
+                  <div>
+                    <span class="step-eyebrow">Cotización · Paso 1 de 3</span>
+                    <h2>Datos del Cliente y Condiciones</h2>
+                    <p>Completa los datos del comprador para generar su presupuesto. Luego podrás convertirlo en pedido con un clic.</p>
+                  </div>
+                </div>
+
+                <form id="quote-customer-form">
+                  <div class="field">
+                    <label for="quote-cust-fullname">Nombre y Apellido *</label>
+                    <input id="quote-cust-fullname" class="input" type="text" required autocomplete="name" placeholder="Ej. Carlos Eduardo Méndez" />
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label for="quote-cust-id">Número de Identificación (Cédula / RIF) *</label>
+                      <input id="quote-cust-id" class="input" type="text" required placeholder="Ej. V-24.581.902" />
+                    </div>
+                    <div class="field">
+                      <label for="quote-cust-phone">Número Telefónico *</label>
+                      <input id="quote-cust-phone" class="input" type="tel" required autocomplete="tel" placeholder="Ej. +58 412 555 8890" />
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label>Método y Moneda de Pago Estimado *</label>
+                    <div class="payment-grid" id="quote-payment-grid" role="radiogroup" aria-label="Método de pago cotización">
+                      <button type="button" class="payment-option is-selected" data-quote-payment="Pago Móvil">
+                        <div class="payment-option-top">
+                          <strong>Pago Móvil</strong>
+                          <span class="payment-tax-chip payment-tax-chip--bs">Bs. · +16% IVA</span>
+                        </div>
+                        <span>Presupuesto en Bolívares a tasa oficial BCV</span>
+                      </button>
+                      <button type="button" class="payment-option" data-quote-payment="Punto de Venta">
+                        <div class="payment-option-top">
+                          <strong>Punto de Venta</strong>
+                          <span class="payment-tax-chip payment-tax-chip--bs">Bs. · +16% IVA</span>
+                        </div>
+                        <span>Tarjeta débito / crédito en Bolívares</span>
+                      </button>
+                      <button type="button" class="payment-option" data-quote-payment="Efectivo (Bs.)">
+                        <div class="payment-option-top">
+                          <strong>Efectivo (Bs.)</strong>
+                          <span class="payment-tax-chip payment-tax-chip--bs">Bs. · +16% IVA</span>
+                        </div>
+                        <span>Pago en efectivo en Bolívares</span>
+                      </button>
+                      <button type="button" class="payment-option" data-quote-payment="Efectivo (USD)">
+                        <div class="payment-option-top">
+                          <strong>Efectivo (USD $)</strong>
+                          <span class="payment-tax-chip payment-tax-chip--usd">USD · Sin IVA (0%)</span>
+                        </div>
+                        <span>Pago en divisas efectivo (exento de IVA 16%)</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label for="quote-cust-validity">Validez de la Cotización</label>
+                      <select id="quote-cust-validity" class="select">
+                        <option value="24 horas">24 horas</option>
+                        <option value="48 horas" selected>48 horas</option>
+                        <option value="3 días">3 días</option>
+                        <option value="7 días">7 días</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="quote-cust-notes">Observaciones / Notas (opcional)</label>
+                      <input id="quote-cust-notes" class="input" type="text" placeholder="Ej. Retiro en tienda, pedido para evento..." />
+                    </div>
+                  </div>
+
+                  <div class="customer-step-actions">
+                    <button id="btn-quote-step1-next" type="submit" class="btn btn-primary">
+                      Continuar a Productos a Cotizar →
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- PASO 2: SELECCIÓN DE PRODUCTOS A COTIZAR -->
+            <div id="quote-step-2" class="step-panel hidden">
+              <div class="card customer-ribbon">
+                <div class="customer-ribbon-left">
+                  <div id="quote-ribbon-avatar" class="customer-ribbon-avatar">CL</div>
+                  <div>
+                    <div class="customer-ribbon-eyebrow">Cliente a cotizar</div>
+                    <strong id="quote-ribbon-name" class="customer-ribbon-name">—</strong>
+                    <div id="quote-ribbon-meta" class="customer-ribbon-meta">ID: — · Tel: —</div>
+                  </div>
+                </div>
+                <div class="customer-ribbon-right">
+                  <span id="quote-ribbon-payment" class="payment-tax-chip payment-tax-chip--bs">Pago Móvil · +16% IVA</span>
+                  <button id="btn-quote-edit-customer" type="button" class="btn btn-secondary btn-sm">
+                    Editar datos
+                  </button>
+                </div>
+              </div>
+
+              <div class="catalog-controls">
+                <div id="quote-catalog-categories" class="status-pills"></div>
+                <div class="input-icon-wrap catalog-search-wrap">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input id="quote-catalog-search" class="input" type="search" placeholder="Buscar producto para cotizar..." />
+                </div>
+              </div>
+
+              <div id="quote-products-grid" class="products-grid products-grid--wide"></div>
+
+              <div id="quote-checkout-bar" class="checkout-bar">
+                <div class="checkout-bar-info">
+                  <strong id="quote-bar-count">0 productos en cotización</strong>
+                  <span id="quote-bar-total" class="tabular">Agrega mercancía para generar la Cotización (no descuenta stock)</span>
+                </div>
+                <div class="checkout-bar-actions">
+                  <button id="btn-quote-step2-back" type="button" class="btn btn-ghost btn-sm">← Datos del cliente</button>
+                  <button id="btn-quote-clear-cart" type="button" class="btn btn-ghost btn-sm hidden">Vaciar</button>
+                  <button id="btn-goto-quote-sheet" type="button" class="btn btn-primary" disabled>
+                    Ver Cotización →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PASO 3: DOCUMENTO DE COTIZACIÓN + PASAR A PEDIDO -->
+            <div id="quote-step-3" class="step-panel hidden">
+              <div class="invoice-controls-bar no-print">
+                <div class="invoice-doc-switch">
+                  <span class="invoice-switch-label">Condiciones:</span>
+                  <select id="quote-sheet-payment-select" class="select inv-payment-select" aria-label="Método de pago de la cotización">
+                    <option value="Pago Móvil">Pago Móvil (Bs. · +16% IVA)</option>
+                    <option value="Punto de Venta">Punto de Venta (Bs. · +16% IVA)</option>
+                    <option value="Efectivo (Bs.)">Efectivo Bs. (+16% IVA)</option>
+                    <option value="Efectivo (USD)">Efectivo USD $ (Sin IVA)</option>
+                  </select>
+                  <select id="quote-sheet-validity-select" class="select inv-payment-select" aria-label="Validez de la cotización">
+                    <option value="24 horas">Validez: 24 horas</option>
+                    <option value="48 horas">Validez: 48 horas</option>
+                    <option value="3 días">Validez: 3 días</option>
+                    <option value="7 días">Validez: 7 días</option>
+                  </select>
+                </div>
+                <div id="quote-top-edit-actions" class="invoice-top-actions">
+                  <button id="btn-quote-sheet-edit-cust" type="button" class="btn btn-ghost btn-sm">Editar cliente</button>
+                  <button id="btn-quote-sheet-back-top" type="button" class="btn btn-secondary btn-sm">← Modificar productos</button>
+                </div>
+              </div>
+
+              <div id="quote-saved-banner" class="quote-saved-banner hidden no-print" role="status">
+                <div class="quote-saved-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+                </div>
+                <div>
+                  <strong id="quote-saved-title">Cotización guardada</strong>
+                  <span id="quote-saved-sub">No se ha descontado stock. Haz clic en «Pasar a Pedido →» para emitir el pedido sin empezar desde cero.</span>
+                </div>
+              </div>
+
+              <!-- DOCUMENTO IMPRIMIBLE: COTIZACIÓN / PRESUPUESTO -->
+              <article id="quote-sheet" class="card invoice-sheet quote-sheet">
+                <header class="invoice-header">
+                  <div class="invoice-issuer">
+                    <img src="/assets/logo.png" alt="Logo Mini Market Dalas, C.A." class="invoice-logo-img" />
+                    <div>
+                      <div class="invoice-issuer-name">Mini Market Dalas, C.A.</div>
+                      <div class="invoice-issuer-sub">Repostería &amp; Confitería · RIF: J-50904908-3</div>
+                      <div class="invoice-issuer-detail">Calle Real del Prado de María, Edif. 5 de Julio, PB, Local A, Urb. Santa Rosa, Caracas</div>
+                      <div class="invoice-issuer-detail">Teléfono / WhatsApp: +58 416-2129010</div>
+                    </div>
+                  </div>
+
+                  <div class="invoice-doc-meta">
+                    <div class="invoice-doc-heading">COTIZACIÓN</div>
+                    <div class="invoice-doc-row">
+                      <span>N.° Cotización:</span>
+                      <strong id="quote-doc-code" class="mono">BORRADOR</strong>
+                    </div>
+                    <div class="invoice-doc-row">
+                      <span>Fecha de emisión:</span>
+                      <span id="quote-doc-date" class="tabular">—</span>
+                    </div>
+                    <div class="invoice-doc-row">
+                      <span>Validez:</span>
+                      <strong id="quote-doc-validity">48 horas</strong>
+                    </div>
+                    <div class="invoice-doc-row">
+                      <span>Tasa BCV:</span>
+                      <strong id="quote-doc-bcv" class="tabular">Bs. — / $</strong>
+                    </div>
+                    <div class="invoice-doc-status-wrap">
+                      <span id="quote-doc-status" class="status-badge status-Pendiente">
+                        <span class="status-dot"></span>Vista previa · Sin guardar
+                      </span>
+                    </div>
+                  </div>
+                </header>
+
+                <section class="invoice-buyer-box">
+                  <div class="invoice-section-label">Datos del Cliente</div>
+                  <div class="invoice-buyer-grid invoice-buyer-grid--4">
+                    <div class="invoice-buyer-field">
+                      <span>Nombre y Apellido</span>
+                      <strong id="quote-buyer-name">—</strong>
+                    </div>
+                    <div class="invoice-buyer-field">
+                      <span>N.° de Identificación</span>
+                      <strong id="quote-buyer-id" class="mono">—</strong>
+                    </div>
+                    <div class="invoice-buyer-field">
+                      <span>Teléfono</span>
+                      <strong id="quote-buyer-phone" class="tabular">—</strong>
+                    </div>
+                    <div class="invoice-buyer-field">
+                      <span>Método de Pago Est.</span>
+                      <strong id="quote-buyer-payment">—</strong>
+                    </div>
+                  </div>
+                  <div id="quote-buyer-notes-wrap" class="invoice-buyer-notes hidden">
+                    <span>Observaciones:</span>
+                    <p id="quote-buyer-notes"></p>
+                  </div>
+                </section>
+
+                <section class="invoice-items-section">
+                  <div class="invoice-section-label">Mercancía Cotizada</div>
+                  <div class="invoice-table-wrap">
+                    <table class="data-table invoice-table">
+                      <thead>
+                        <tr>
+                          <th>SKU</th>
+                          <th>Mercancía / Descripción</th>
+                          <th style="text-align:center;">Cant.</th>
+                          <th style="text-align:right;">Precio Unit.</th>
+                          <th style="text-align:right;">Subtotal</th>
+                          <th class="invoice-col-action no-print" style="text-align:right;"></th>
+                        </tr>
+                      </thead>
+                      <tbody id="quote-items-body"></tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <section class="invoice-totals-row">
+                  <div class="invoice-legal-note">
+                    <strong>Condiciones de la cotización</strong>
+                    <p>
+                      Este presupuesto es referencial y no reserva ni descuenta stock del inventario.
+                      Los montos en Bolívares se calculan a la tasa oficial BCV vigente e incluyen 16% de IVA únicamente para pagos en Bs. (Efectivo USD exento de IVA 0%).
+                    </p>
+                  </div>
+
+                  <div class="invoice-totals-box tabular">
+                    <div class="total-row">
+                      <span>Subtotal neto</span>
+                      <div class="total-dual">
+                        <strong id="quote-subtotal">$0.00</strong>
+                        <small id="quote-subtotal-bs">Bs. 0,00</small>
+                      </div>
+                    </div>
+                    <div class="total-row">
+                      <span id="quote-tax-label">IVA (16% · Pago en Bs.)</span>
+                      <div class="total-dual">
+                        <strong id="quote-tax">$0.00</strong>
+                        <small id="quote-tax-bs">Bs. 0,00</small>
+                      </div>
+                    </div>
+                    <div class="total-row grand">
+                      <span id="quote-total-label">Total Cotizado</span>
+                      <div class="total-dual">
+                        <span id="quote-total">$0.00</span>
+                        <small id="quote-total-bs" class="total-bs-secondary">Bs. 0,00</small>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </article>
+
+              <div id="quote-draft-actions" class="invoice-footer-actions no-print">
+                <button id="btn-quote-back-products" type="button" class="btn btn-secondary">
+                  ← Modificar Productos
+                </button>
+                <button id="btn-save-quote" type="button" class="btn btn-secondary">
+                  Guardar Cotización
+                </button>
+                <button id="btn-draft-convert-order" type="button" class="btn btn-primary">
+                  Pasar a Pedido →
+                </button>
+              </div>
+
+              <div id="quote-saved-actions" class="invoice-footer-actions hidden no-print">
+                <button id="btn-print-quote" type="button" class="btn btn-secondary">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  Imprimir / Guardar PDF
+                </button>
+                <button id="btn-new-quote-after" type="button" class="btn btn-secondary">
+                  + Nueva Cotización
+                </button>
+                <button id="btn-saved-convert-order" type="button" class="btn btn-primary">
+                  Pasar a Pedido →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-PANEL 2: HISTORIAL DE COTIZACIONES GUARDADAS -->
+          <div id="quotes-history-panel" class="hidden no-print">
+            <div class="card">
+              <div class="toolbar">
+                <div id="quotes-status-pills" class="status-pills">
+                  <button type="button" class="pill-btn active" data-quote-status="">Todas <span class="pill-count" id="qcnt-Todas">0</span></button>
+                  <button type="button" class="pill-btn" data-quote-status="Activa">Activas <span class="pill-count" id="qcnt-Activa">0</span></button>
+                  <button type="button" class="pill-btn" data-quote-status="Convertida">Convertidas <span class="pill-count" id="qcnt-Convertida">0</span></button>
+                </div>
+                <div class="input-icon-wrap catalog-search-wrap">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input id="quotes-history-search" class="input" type="search" placeholder="Buscar cotización, cliente, cédula o teléfono..." />
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>N.° Cotización</th>
+                      <th>Fecha</th>
+                      <th>Cliente</th>
+                      <th>Método de Pago</th>
+                      <th>Ítems</th>
+                      <th>Total (USD / Bs.)</th>
+                      <th>Estado</th>
+                      <th style="text-align:right;">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="quotes-history-body">
+                    <tr><td colspan="8" class="empty-state">Aún no has guardado cotizaciones.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- VISTA D: REPORTES Y EXPORTACIÓN -->
         <section id="view-integration" class="hidden">
           <div class="export-cards-grid">
@@ -790,61 +1123,6 @@
               </div>
             </div>
           </div>
-
-          <details class="tech-accordion">
-            <summary class="tech-accordion-summary">
-              <div class="tech-summary-left">
-                <div class="tech-summary-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                </div>
-                <div>
-                  <div class="tech-summary-title">Integración técnica avanzada (API REST)</div>
-                  <div class="tech-summary-sub">Llave API JSON, OpenAPI 3.0 y consola de prueba</div>
-                </div>
-              </div>
-              <div class="tech-summary-right">
-                <span class="tech-badge">Opcional · TI</span>
-                <svg class="tech-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-              </div>
-            </summary>
-
-            <div class="tech-accordion-body">
-              <div class="integration-grid">
-                <div class="card section-card">
-                  <h3>API REST JSON</h3>
-                  <p class="desc">Consulta pedidos, inventario disponible y tasa oficial BCV desde sistemas contables externos.</p>
-                  <div class="field">
-                    <label>Llave API (Header: <code class="mono">X-API-Key</code>)</label>
-                    <div class="api-key-box">
-                      <code id="erp-api-key">dalas_api_...</code>
-                      <button id="btn-copy-apikey" class="btn btn-xs btn-secondary">Copiar</button>
-                    </div>
-                  </div>
-                  <div class="integration-actions">
-                    <a href="/api/v1/openapi.json" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Ver OpenAPI 3.0</a>
-                  </div>
-                  <h4 class="section-subheading">Endpoints Disponibles</h4>
-                  <div id="api-endpoints-list" class="endpoint-list"></div>
-                </div>
-
-                <div class="card section-card">
-                  <h3>Consola API en Vivo</h3>
-                  <p class="desc">Verifica las respuestas JSON directamente contra el servidor.</p>
-                  <div class="code-console">
-                    <div class="console-header">
-                      <span id="console-endpoint-label" class="mono">GET /api/v1/exchange-rate</span>
-                      <span id="console-status-label" class="console-status-pill">Listo</span>
-                    </div>
-                    <pre id="console-json-output" class="console-body">Haz clic en "Probar" en cualquier endpoint...</pre>
-                  </div>
-                  <div class="curl-bar">
-                    <code id="console-curl-cmd">curl -H "X-API-Key: ..." ...</code>
-                    <button id="btn-copy-curl" class="btn btn-secondary btn-xs">Copiar cURL</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </details>
         </section>
       </main>
     </div>
@@ -998,6 +1276,7 @@
   <!-- Application scripts -->
   <script src="/js/api.js"></script>
   <script src="/js/auth.js"></script>
+  <script src="/js/quotes.js"></script>
   <script src="/js/catalog.js"></script>
   <script src="/js/inventory.js"></script>
   <script src="/js/dashboard.js"></script>

@@ -288,28 +288,21 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   1. Login Screen (Editorial Split Architecture)
+   1. Login Screen (Centered Minimal Brand Architecture)
    ========================================================================== */
 .login-screen {
   min-height: 100vh;
-  display: grid;
-  grid-template-columns: 1.08fr 1fr;
-  background: var(--bg-canvas);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 68% 52% at 50% 0%, rgba(154, 114, 44, 0.11) 0%, transparent 68%),
+    radial-gradient(ellipse 55% 45% at 50% 100%, rgba(36, 25, 19, 0.05) 0%, transparent 70%),
+    var(--bg-canvas);
 }
 
 .login-brand-panel {
-  background:
-    radial-gradient(ellipse 80% 60% at 12% 8%, rgba(154, 114, 44, 0.42) 0%, transparent 62%),
-    radial-gradient(ellipse 65% 55% at 92% 92%, rgba(13, 148, 105, 0.22) 0%, transparent 58%),
-    linear-gradient(165deg, #2d1f17 0%, #221711 55%, #170f0b 100%);
-  color: var(--text-inverse);
-  padding: 52px 58px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  overflow: hidden;
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  display: none;
 }
 
 .login-brand-top, .login-brand-footer {
@@ -3470,5 +3463,200 @@ h1, h2, h3, h4 {
   }
   .invoice-issuer {
     flex-direction: column;
+  }
+}
+
+/* ==========================================================================
+   9. Centered Login Brand Header & Cotizaciones Module
+   ========================================================================== */
+.login-form-panel {
+  width: 100%;
+  background: transparent;
+}
+
+.login-centered-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 22px;
+  margin-bottom: 24px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, #2d1f17 0%, #221711 100%);
+  border: 1px solid rgba(232, 200, 130, 0.25);
+  box-shadow: 0 12px 30px -10px rgba(36, 25, 19, 0.4);
+}
+
+.login-centered-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.login-centered-sub {
+  font-size: 12.5px;
+  color: rgba(226, 232, 240, 0.8);
+  margin-top: 2px;
+}
+
+/* Cotizaciones Top Bar & Sub-Tabs */
+.quotes-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.quotes-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  box-shadow: var(--shadow-xs);
+}
+
+.quotes-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quotes-tab-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+.quotes-tab-btn.active {
+  background: var(--ink-deep);
+  color: #ffffff;
+  box-shadow: var(--shadow-xs);
+}
+
+.quotes-tab-count {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.08);
+  color: inherit;
+}
+
+.quotes-tab-btn.active .quotes-tab-count {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.quote-sheet .invoice-doc-heading {
+  color: var(--brand-hover);
+}
+
+.quote-origin-banner {
+  max-width: 900px;
+  margin: 0 auto 14px auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: var(--radius-md);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  color: var(--brand-hover);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.quote-saved-banner {
+  max-width: 900px;
+  margin: 0 auto 16px auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+}
+
+.quote-saved-banner strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--brand-active);
+}
+
+.quote-saved-banner span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.quote-saved-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--brand);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.quote-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#quotes-history-panel .order-code-cell {
+  white-space: nowrap;
+}
+
+#quotes-history-panel .data-table td {
+  padding: 13px 14px;
+}
+
+.quote-no-stock-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--brand-hover);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+
+@media (max-width: 600px) {
+  .login-centered-brand {
+    width: 100%;
+    max-width: 440px;
+    padding: 12px 16px;
+  }
+  .quotes-tabs {
+    width: 100%;
+  }
+  .quotes-tab-btn {
+    flex: 1;
+    justify-content: center;
   }
 }

@@ -8,7 +8,11 @@ App.currentView = null;
 App.VIEW_META = {
   dashboard: {
     title: "Panel Administrativo",
-    subtitle: "Ventas en USD y Bolívares (tasa BCV), pedidos en tiempo real y control de entregas",
+    subtitle: "Resumen de ventas, pedidos y operación diaria · Mini Market Dalas, C.A.",
+  },
+  quotes: {
+    title: "Cotizaciones",
+    subtitle: "Genera presupuestos en USD y Bs. sin descontar inventario y pásalos a pedido con un clic",
   },
   catalog: {
     title: "Nuevo Pedido / Nota de Entrega",
@@ -30,6 +34,7 @@ App.syncBcvRate = async function (forceRefresh = false, showToast = false) {
     const res = await App.api.request(`/api/v1/exchange-rate${qs}`, { skipAuthRedirect: true });
     if (res.json && res.json.data) {
       App.bcv.set(res.json.data);
+      if (App.quotesModule) App.quotesModule.onRateUpdated();
       if (App.catalogModule) App.catalogModule.onRateUpdated();
       if (App.inventoryModule) App.inventoryModule.onRateUpdated();
       if (showToast) {
@@ -45,13 +50,13 @@ App.navigate = async function (viewName) {
   const user = App.storage.getUser();
   if (!user) return;
 
-  if (user.role !== "admin" && viewName !== "catalog" && viewName !== "inventory") {
+  if (user.role !== "admin" && viewName !== "quotes" && viewName !== "catalog" && viewName !== "inventory") {
     viewName = "catalog";
   }
 
   this.currentView = viewName;
 
-  ["dashboard", "catalog", "inventory", "integration"].forEach((v) => {
+  ["dashboard", "quotes", "catalog", "inventory", "integration"].forEach((v) => {
     const sec = document.getElementById(`view-${v}`);
     const nav = document.getElementById(`nav-${v}`);
     if (sec) sec.classList.toggle("hidden", v !== viewName);
@@ -69,6 +74,7 @@ App.navigate = async function (viewName) {
 
   try {
     if (viewName === "dashboard") await App.dashboardModule.load();
+    if (viewName === "quotes") await App.quotesModule.load();
     if (viewName === "catalog") await App.catalogModule.load();
     if (viewName === "inventory") await App.inventoryModule.load();
     if (viewName === "integration") await App.integrationModule.load();
@@ -104,6 +110,9 @@ App.enterWorkspace = function (user) {
   if (App.inventoryModule) {
     App.inventoryModule.refreshBadge();
   }
+  if (App.quotesModule) {
+    App.quotesModule.refreshBadge();
+  }
 
   if (isAdmin) {
     App.realtime.connect(
@@ -112,9 +121,11 @@ App.enterWorkspace = function (user) {
       (payload) => {
         if (App.inventoryModule) App.inventoryModule.onRealtimeStockChanged(payload);
         if (App.catalogModule) App.catalogModule.onRealtimeStockChanged();
+        if (App.quotesModule) App.quotesModule.onRealtimeStockChanged();
       },
       (rateData) => {
         App.bcv.set(rateData);
+        if (App.quotesModule) App.quotesModule.onRateUpdated();
         if (App.catalogModule) App.catalogModule.onRateUpdated();
         if (App.inventoryModule) App.inventoryModule.onRateUpdated();
         App.toast(`Nueva tasa BCV recibida: ${App.fmt.bs(rateData.rate)} / USD`, "info");
@@ -131,6 +142,9 @@ App.logout = function () {
   App.storage.clear();
   if (App.catalogModule && App.catalogModule.initialized) {
     App.catalogModule.startNewOrder();
+  }
+  if (App.quotesModule && App.quotesModule.initialized) {
+    App.quotesModule.startNewQuote({ silent: true });
   }
   document.getElementById("app-shell").classList.add("hidden");
   document.getElementById("login-view").classList.remove("hidden");
@@ -186,6 +200,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     try {
       const res = await App.api.patch("/api/v1/exchange-rate", { rate: val });
       App.bcv.set(res.data);
+      if (App.quotesModule) App.quotesModule.onRateUpdated();
       if (App.catalogModule) App.catalogModule.onRateUpdated();
       if (App.inventoryModule) App.inventoryModule.onRateUpdated();
       document.getElementById("bcv-manual-input").value = "";
@@ -199,6 +214,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     try {
       const res = await App.api.patch("/api/v1/exchange-rate", { mode: "auto" });
       App.bcv.set(res.data);
+      if (App.quotesModule) App.quotesModule.onRateUpdated();
       if (App.catalogModule) App.catalogModule.onRateUpdated();
       if (App.inventoryModule) App.inventoryModule.onRateUpdated();
       App.toast(`Sincronización automática BCV restaurada: ${App.fmt.bs(App.bcv.rate)}`, "success");
