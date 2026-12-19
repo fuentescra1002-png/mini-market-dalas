@@ -413,7 +413,7 @@ App.inventoryModule = {
       const noCatalogYet = (this.summary && this.summary.total_active_products === 0);
       tbody.innerHTML = `
         <tr>
-          <td colspan="8" class="empty-state">
+          <td colspan="7" class="empty-state">
             ${
               noCatalogYet
                 ? `<div style="padding:12px 0;">
@@ -473,25 +473,14 @@ App.inventoryModule = {
             <div class="order-total-main">${App.fmt.money(stockValue)}</div>
             <div class="order-total-sub">${App.fmt.usdToBs(stockValue)}</div>
           </td>
-          <td style="text-align:right; white-space:nowrap;">
-            ${isAdmin ? `<button type="button" class="btn btn-secondary btn-xs" data-inv-edit="${App.fmt.esc(p.id)}">Editar</button>` : ""}
-          </td>
         </tr>`;
       })
       .join("");
-
-    tbody.querySelectorAll("[data-inv-edit]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const prod = this.products.find((p) => String(p.id) === String(btn.dataset.invEdit));
-        if (prod) this.openProductModal(prod);
-      });
-    });
   },
 
   _renderCards(items) {
     const grid = document.getElementById("inventory-cards-grid");
     const threshold = (this.summary && this.summary.low_stock_threshold) || 10;
-    const isAdmin = this._isAdmin();
 
     if (!items.length) {
       grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No hay productos que coincidan con los filtros.</div>`;
@@ -541,19 +530,9 @@ App.inventoryModule = {
               <div class="product-price">${App.fmt.money(p.unit_price)}</div>
               <div class="product-price-bs">${App.fmt.usdToBs(p.unit_price)}</div>
             </div>
-            <div style="display:flex; gap:6px;">
-              ${isAdmin ? `<button type="button" class="btn btn-secondary btn-sm" data-inv-edit="${App.fmt.esc(p.id)}">Editar</button>` : ""}
-            </div>
           </div>
         </article>`;
       })
       .join("");
-
-    grid.querySelectorAll("[data-inv-edit]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const prod = this.products.find((p) => String(p.id) === String(btn.dataset.invEdit));
-        if (prod) this.openProductModal(prod);
-      });
-    });
   },
 };
