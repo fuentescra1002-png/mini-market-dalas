@@ -137,7 +137,91 @@ App.enterWorkspace = function (user) {
   }
 };
 
+App.sessionGuard = {
+  AWAY_TIMEOUT_MS: 30000,
+  STORAGE_KEY: "dalas_away_since",
+  timerId: null,
+  initialized: false,
+
+  _clearTimer() {
+    if (this.timerId) {
+      clearTimeout(this.timerId);
+      this.timerId = null;
+    }
+  },
+
+  markAway() {
+    if (!App.storage.getToken()) return;
+    if (!localStorage.getItem(this.STORAGE_KEY)) {
+      localStorage.setItem(this.STORAGE_KEY, String(Date.now()));
+    }
+    this._clearTimer();
+    this.timerId = setTimeout(() => {
+      this.expireIfNeeded(true);
+    }, this.AWAY_TIMEOUT_MS);
+  },
+
+  hasExpiredAway() {
+    const raw = localStorage.getItem(this.STORAGE_KEY);
+    if (!raw) return false;
+    const awaySince = Number(raw);
+    if (!awaySince || Number.isNaN(awaySince)) return false;
+    return Date.now() - awaySince >= this.AWAY_TIMEOUT_MS;
+  },
+
+  expireIfNeeded(showNotice = true) {
+    if (!App.storage.getToken()) {
+      this._clearTimer();
+      localStorage.removeItem(this.STORAGE_KEY);
+      return false;
+    }
+    if (this.hasExpiredAway()) {
+      this._clearTimer();
+      App.logout();
+      if (showNotice) {
+        App.toast("Sesión cerrada automáticamente por seguridad (30s fuera de la página).", "info");
+      }
+      return true;
+    }
+    return false;
+  },
+
+  onReturn() {
+    this._clearTimer();
+    if (!App.storage.getToken()) {
+      localStorage.removeItem(this.STORAGE_KEY);
+      return;
+    }
+    if (!this.expireIfNeeded(true)) {
+      localStorage.removeItem(this.STORAGE_KEY);
+    }
+  },
+
+  init() {
+    if (this.initialized) return;
+    this.initialized = true;
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        this.markAway();
+      } else {
+        this.onReturn();
+      }
+    });
+
+    const recordLeave = () => {
+      if (App.storage.getToken() && !localStorage.getItem(this.STORAGE_KEY)) {
+        localStorage.setItem(this.STORAGE_KEY, String(Date.now()));
+      }
+    };
+    window.addEventListener("pagehide", recordLeave);
+    window.addEventListener("beforeunload", recordLeave);
+    window.addEventListener("pageshow", () => this.onReturn());
+  },
+};
+
 App.logout = function () {
+  if (App.sessionGuard) App.sessionGuard._clearTimer();
   App.realtime.disconnect();
   App.storage.clear();
   if (App.catalogModule && App.catalogModule.initialized) {
@@ -153,6 +237,7 @@ App.logout = function () {
 document.addEventListener("DOMContentLoaded", async () => {
   // Fetch initial BCV rate
   App.syncBcvRate(false, false);
+  App.sessionGuard.init();
 
   App.authModule.init((user) => {
     App.enterWorkspace(user);
@@ -231,18 +316,24 @@ document.addEventListener("DOMContentLoaded", async () => {
   const mobileLogoutBtn = document.getElementById("btn-mobile-logout");
   if (mobileLogoutBtn) mobileLogoutBtn.addEventListener("click", handleLogout);
 
-  // Restore existing session
+  // Restore existing session (unless away / tab closed for >= 30 seconds)
   const token = App.storage.getToken();
   if (token) {
-    try {
-      const res = await App.api.request("/api/v1/auth/me", { skipAuthRedirect: true });
-      const user = res.json.data.user;
-      if (res.json.data.api_key_preview) {
-        localStorage.setItem("dalas_api_key", res.json.data.api_key_preview);
-      }
-      App.enterWorkspace(user);
-    } catch {
+    if (App.sessionGuard.hasExpiredAway()) {
       App.storage.clear();
+      App.toast("Por seguridad, inicia sesión nuevamente (pasaron más de 30 segundos fuera de la página).", "info");
+    } else {
+      localStorage.removeItem(App.sessionGuard.STORAGE_KEY);
+      try {
+        const res = await App.api.request("/api/v1/auth/me", { skipAuthRedirect: true });
+        const user = res.json.data.user;
+        if (res.json.data.api_key_preview) {
+          localStorage.setItem("dalas_api_key", res.json.data.api_key_preview);
+        }
+        App.enterWorkspace(user);
+      } catch {
+        App.storage.clear();
+      }
     }
   }
 });

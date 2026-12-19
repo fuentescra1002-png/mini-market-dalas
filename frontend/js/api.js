@@ -55,6 +55,7 @@ App.storage = {
     localStorage.setItem("dalas_token", token);
     localStorage.setItem("dalas_user", JSON.stringify(user));
     if (apiKey) localStorage.setItem("dalas_api_key", apiKey);
+    localStorage.removeItem("dalas_away_since");
   },
   getUser() {
     try {
@@ -70,6 +71,7 @@ App.storage = {
     localStorage.removeItem("dalas_token");
     localStorage.removeItem("dalas_user");
     localStorage.removeItem("dalas_api_key");
+    localStorage.removeItem("dalas_away_since");
   },
 };
 
