@@ -474,8 +474,7 @@ App.inventoryModule = {
             <div class="order-total-sub">${App.fmt.usdToBs(stockValue)}</div>
           </td>
           <td style="text-align:right; white-space:nowrap;">
-            ${isAdmin ? `<button type="button" class="btn btn-ghost btn-xs" data-inv-edit="${App.fmt.esc(p.id)}">Editar</button>` : ""}
-            ${!out ? `<button type="button" class="btn btn-secondary btn-xs" data-inv-order="${App.fmt.esc(p.id)}">Pedir →</button>` : ""}
+            ${isAdmin ? `<button type="button" class="btn btn-secondary btn-xs" data-inv-edit="${App.fmt.esc(p.id)}">Editar</button>` : ""}
           </td>
         </tr>`;
       })
@@ -485,12 +484,6 @@ App.inventoryModule = {
       btn.addEventListener("click", () => {
         const prod = this.products.find((p) => String(p.id) === String(btn.dataset.invEdit));
         if (prod) this.openProductModal(prod);
-      });
-    });
-
-    tbody.querySelectorAll("[data-inv-order]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        App.catalogModule.addToCartAndOpen(String(btn.dataset.invOrder));
       });
     });
   },
@@ -549,8 +542,7 @@ App.inventoryModule = {
               <div class="product-price-bs">${App.fmt.usdToBs(p.unit_price)}</div>
             </div>
             <div style="display:flex; gap:6px;">
-              ${isAdmin ? `<button type="button" class="btn btn-ghost btn-sm" data-inv-edit="${App.fmt.esc(p.id)}">Editar</button>` : ""}
-              ${!out ? `<button type="button" class="btn btn-secondary btn-sm" data-inv-order="${App.fmt.esc(p.id)}">Pedir →</button>` : ""}
+              ${isAdmin ? `<button type="button" class="btn btn-secondary btn-sm" data-inv-edit="${App.fmt.esc(p.id)}">Editar</button>` : ""}
             </div>
           </div>
         </article>`;
@@ -561,12 +553,6 @@ App.inventoryModule = {
       btn.addEventListener("click", () => {
         const prod = this.products.find((p) => String(p.id) === String(btn.dataset.invEdit));
         if (prod) this.openProductModal(prod);
-      });
-    });
-
-    grid.querySelectorAll("[data-inv-order]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        App.catalogModule.addToCartAndOpen(String(btn.dataset.invOrder));
       });
     });
   },
