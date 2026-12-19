@@ -359,6 +359,28 @@ class AppRequestHandler(BaseHTTPRequestHandler):
                 )
             return
 
+        if path == "/api/v1/export/inventory/xlsx":
+            if not self._require_auth(query):
+                return
+            try:
+                products = store.list_products(active_only=True)
+            except RuntimeError as exc:
+                self._send_json({"code": "DATABASE_ERROR", "message": str(exc)}, 502)
+                return
+            rate_info = bcv.get_rate()
+            data = exports.build_inventory_xlsx(
+                products,
+                float(rate_info.get("rate") or config.BCV_FALLBACK_RATE),
+                str(rate_info.get("source") or "BCV Oficial"),
+            )
+            stamp = datetime.now().strftime("%Y%m%d")
+            self._send_binary(
+                data,
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                f"Inventario_Mini_Market_Dalas_{stamp}.xlsx",
+            )
+            return
+
         if path == "/api/v1/integrations/webhooks":
             if not self._require_auth(query, admin_only=True):
                 return

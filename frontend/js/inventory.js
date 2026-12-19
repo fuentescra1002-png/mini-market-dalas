@@ -249,6 +249,16 @@ App.inventoryModule = {
       });
     });
 
+    const exportBtn = document.getElementById("btn-inv-export-xlsx");
+    if (exportBtn) {
+      exportBtn.addEventListener("click", () => {
+        const token = App.storage.getToken();
+        const qs = token ? `?token=${encodeURIComponent(token)}` : "";
+        window.location.href = `/api/v1/export/inventory/xlsx${qs}`;
+        App.toast("Descargando Inventario en Excel (.xlsx)...", "success");
+      });
+    }
+
     document.getElementById("btn-inv-clear-filters").addEventListener("click", () => {
       this.selectedCategory = "Todos";
       this.searchTerm = "";

@@ -245,3 +245,130 @@ def build_xlsx(orders: List[Dict[str, Any]]) -> bytes:
         zf.writestr("xl/worksheets/sheet1.xml", sheet1_xml)
         zf.writestr("xl/worksheets/sheet2.xml", sheet2_xml)
     return out.getvalue()
+
+
+def build_inventory_xlsx(products: List[Dict[str, Any]], bcv_rate: float, bcv_source: str = "BCV Oficial") -> bytes:
+    """Build a native OOXML .xlsx inventory catalog workbook with USD & Bs. prices."""
+    headers = [
+        "SKU",
+        "Producto",
+        "Categoría",
+        "Unidad",
+        "Stock",
+        "Precio USD ($)",
+        "Precio Bs. (BCV)",
+        "Valor Stock USD ($)",
+        "Valor Stock Bs.",
+        "Descripción",
+    ]
+    widths = [12, 38, 22, 12, 10, 16, 18, 20, 20, 46]
+    rate = float(bcv_rate or 0)
+
+    rows = []
+    total_units = 0
+    total_usd = 0.0
+    for p in products:
+        stock = int(p.get("stock") or 0)
+        usd = float(p.get("unit_price") or 0)
+        bs = round(usd * rate, 2)
+        val_usd = round(usd * stock, 2)
+        val_bs = round(val_usd * rate, 2)
+        total_units += stock
+        total_usd += val_usd
+        rows.append(
+            [
+                p.get("sku", ""),
+                p.get("name", ""),
+                p.get("category", ""),
+                p.get("unit", "Unidad"),
+                stock,
+                round(usd, 2),
+                bs,
+                val_usd,
+                val_bs,
+                p.get("description", ""),
+            ]
+        )
+
+    summary_headers = ["Indicador", "Valor"]
+    summary_rows = [
+        ["Empresa", "Mini Market Dalas, C.A. (RIF J-50904908-3)"],
+        ["Tasa Oficial BCV (Bs. / USD)", round(rate, 4)],
+        ["Fuente BCV", bcv_source],
+        ["Total de Productos", len(products)],
+        ["Total de Unidades en Stock", total_units],
+        ["Valor Total de Inventario (USD)", round(total_usd, 2)],
+        ["Valor Total de Inventario (Bs.)", round(total_usd * rate, 2)],
+    ]
+
+    sheet1_xml = _build_sheet_xml(headers, rows, widths)
+    sheet2_xml = _build_sheet_xml(summary_headers, summary_rows, [36, 48])
+
+    content_types = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+        '<Default Extension="xml" ContentType="application/xml"/>'
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+        '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+        '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+        '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+        "</Types>"
+    )
+    rels = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
+        "</Relationships>"
+    )
+    workbook = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+        "<sheets>"
+        '<sheet name="Inventario_Dalas" sheetId="1" r:id="rId1"/>'
+        '<sheet name="Resumen_BCV" sheetId="2" r:id="rId2"/>'
+        "</sheets>"
+        "</workbook>"
+    )
+    workbook_rels = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'
+        '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>'
+        '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+        "</Relationships>"
+    )
+    styles = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+        '<fonts count="2">'
+        '<font><sz val="11"/><name val="Calibri"/></font>'
+        '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>'
+        "</fonts>"
+        '<fills count="3">'
+        '<fill><patternFill patternType="none"/></fill>'
+        '<fill><patternFill patternType="gray125"/></fill>'
+        '<fill><patternFill patternType="solid"><fgColor rgb="FF9A722C"/><bgColor indexed="64"/></patternFill></fill>'
+        "</fills>"
+        '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'
+        '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+        '<cellXfs count="3">'
+        '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+        '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>'
+        '<xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'
+        "</cellXfs>"
+        "</styleSheet>"
+    )
+
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("[Content_Types].xml", content_types)
+        zf.writestr("_rels/.rels", rels)
+        zf.writestr("xl/workbook.xml", workbook)
+        zf.writestr("xl/_rels/workbook.xml.rels", workbook_rels)
+        zf.writestr("xl/styles.xml", styles)
+        zf.writestr("xl/worksheets/sheet1.xml", sheet1_xml)
+        zf.writestr("xl/worksheets/sheet2.xml", sheet2_xml)
+    return out.getvalue()
+
