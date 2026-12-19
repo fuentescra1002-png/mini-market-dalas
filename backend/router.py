@@ -363,7 +363,7 @@ class AppRequestHandler(BaseHTTPRequestHandler):
             if not self._require_auth(query):
                 return
             try:
-                products = store.list_products(active_only=True)
+                products = store.list_products()
             except RuntimeError as exc:
                 self._send_json({"code": "DATABASE_ERROR", "message": str(exc)}, 502)
                 return
