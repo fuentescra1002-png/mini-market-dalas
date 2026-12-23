@@ -553,9 +553,10 @@ App.catalogModule = {
   _renderCheckoutBar() {
     const entries = this._getCartEntries();
     const totalUnits = entries.reduce((acc, e) => acc + e.qty, 0);
-    const subtotal = entries.reduce((sum, e) => sum + e.product.unit_price * e.qty, 0);
+    const grossTotal = Number(entries.reduce((sum, e) => sum + e.product.unit_price * e.qty, 0).toFixed(2));
+    const baseNet = Number((grossTotal / 1.16).toFixed(2));
     const rule = this._getPaymentRule();
-    const total = subtotal * (1 + rule.taxRate);
+    const total = rule.isBs ? grossTotal : baseNet;
 
     const navBadge = document.getElementById("nav-cart-badge");
     if (navBadge) {
@@ -577,7 +578,7 @@ App.catalogModule = {
     } else {
       countEl.textContent = `${entries.length} ${entries.length === 1 ? "producto" : "productos"} · ${totalUnits} ${totalUnits === 1 ? "ud." : "uds."}`;
       totalEl.textContent = rule.isBs
-        ? `Total (+16% IVA): ${App.fmt.usdToBs(total)} (${App.fmt.money(total)})`
+        ? `Total (IVA 16% incl.): ${App.fmt.usdToBs(total)} (${App.fmt.money(total)})`
         : `Total (Sin IVA · USD): ${App.fmt.money(total)} (Ref. ${App.fmt.usdToBs(total)})`;
       clearBtn.classList.remove("hidden");
       gotoBtn.disabled = false;
@@ -626,7 +627,7 @@ App.catalogModule = {
     document.getElementById("inv-buyer-id").textContent = buyerId || "—";
     document.getElementById("inv-buyer-phone").textContent = buyerPhone || "—";
     document.getElementById("inv-buyer-payment").textContent =
-      `${activeMethod} (${rule.isBs ? "Bs. · IVA 16%" : "USD · Sin IVA"})`;
+      `${activeMethod} (${rule.isBs ? "Bs. · IVA 16% incl." : "USD · Sin IVA"})`;
     document.getElementById("inv-sign-buyer").textContent = buyerName || "Cliente";
 
     const notesWrap = document.getElementById("inv-buyer-notes-wrap");
@@ -734,17 +735,25 @@ App.catalogModule = {
         });
       });
 
-      subtotal = entries.reduce((sum, e) => sum + e.product.unit_price * e.qty, 0);
-      tax = subtotal * rule.taxRate;
-      total = subtotal + tax;
+      const grossTotal = Number(entries.reduce((sum, e) => sum + e.product.unit_price * e.qty, 0).toFixed(2));
+      const baseNet = Number((grossTotal / 1.16).toFixed(2));
+      if (rule.isBs) {
+        subtotal = baseNet;
+        tax = Number((grossTotal - baseNet).toFixed(2));
+        total = grossTotal;
+      } else {
+        subtotal = baseNet;
+        tax = 0;
+        total = baseNet;
+      }
       subtotalBs = subtotal * rate;
       taxBs = tax * rate;
       totalBs = total * rate;
     }
 
     document.getElementById("summary-tax-label").textContent = rule.isBs
-      ? "IVA (16% · Pago en Bs.)"
-      : "IVA (0% · Pago en USD)";
+      ? "IVA (16% incluido · Pago en Bs.)"
+      : "IVA (0% · Pago en USD exento)";
     document.getElementById("summary-total-label").textContent = rule.isBs
       ? "Total a Pagar (Bs.)"
       : "Total a Pagar (USD)";

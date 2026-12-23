@@ -248,33 +248,27 @@ def build_xlsx(orders: List[Dict[str, Any]]) -> bytes:
 
 
 def build_inventory_xlsx(products: List[Dict[str, Any]], bcv_rate: float, bcv_source: str = "BCV Oficial") -> bytes:
-    """Build a native OOXML .xlsx inventory catalog workbook with USD & Bs. prices."""
+    """Build a native OOXML .xlsx inventory catalog workbook with USD & Bs. PVP (IVA incluido)."""
     headers = [
         "SKU",
         "Producto",
         "Categoría",
         "Unidad",
         "Stock",
-        "Precio USD ($)",
-        "Precio Bs. (BCV)",
-        "Valor Stock USD ($)",
-        "Valor Stock Bs.",
+        "Precio USD (IVA incl.)",
+        "Precio Bs. (BCV · IVA incl.)",
         "Descripción",
     ]
-    widths = [12, 38, 22, 12, 10, 16, 18, 20, 20, 46]
+    widths = [12, 38, 22, 12, 10, 22, 26, 48]
     rate = float(bcv_rate or 0)
 
     rows = []
     total_units = 0
-    total_usd = 0.0
     for p in products:
         stock = int(p.get("stock") or 0)
         usd = float(p.get("unit_price") or 0)
         bs = round(usd * rate, 2)
-        val_usd = round(usd * stock, 2)
-        val_bs = round(val_usd * rate, 2)
         total_units += stock
-        total_usd += val_usd
         rows.append(
             [
                 p.get("sku", ""),
@@ -284,8 +278,6 @@ def build_inventory_xlsx(products: List[Dict[str, Any]], bcv_rate: float, bcv_so
                 stock,
                 round(usd, 2),
                 bs,
-                val_usd,
-                val_bs,
                 p.get("description", ""),
             ]
         )
@@ -295,10 +287,9 @@ def build_inventory_xlsx(products: List[Dict[str, Any]], bcv_rate: float, bcv_so
         ["Empresa", "Mini Market Dalas, C.A. (RIF J-50904908-3)"],
         ["Tasa Oficial BCV (Bs. / USD)", round(rate, 4)],
         ["Fuente BCV", bcv_source],
+        ["Nota Fiscal", "Los precios mostrados en la lista incluyen 16% de IVA"],
         ["Total de Productos", len(products)],
         ["Total de Unidades en Stock", total_units],
-        ["Valor Total de Inventario (USD)", round(total_usd, 2)],
-        ["Valor Total de Inventario (Bs.)", round(total_usd * rate, 2)],
     ]
 
     sheet1_xml = _build_sheet_xml(headers, rows, widths)

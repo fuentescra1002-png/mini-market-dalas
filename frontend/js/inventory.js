@@ -304,13 +304,6 @@ App.inventoryModule = {
       case "price_desc":
         sorted.sort((a, b) => Number(b.unit_price) - Number(a.unit_price) || a.name.localeCompare(b.name));
         break;
-      case "value_desc":
-        sorted.sort(
-          (a, b) =>
-            Number(b.unit_price) * Number(b.stock) - Number(a.unit_price) * Number(a.stock) ||
-            a.name.localeCompare(b.name)
-        );
-        break;
       case "name_asc":
       default:
         sorted.sort((a, b) => a.name.localeCompare(b.name, "es"));
@@ -413,7 +406,7 @@ App.inventoryModule = {
       const noCatalogYet = (this.summary && this.summary.total_active_products === 0);
       tbody.innerHTML = `
         <tr>
-          <td colspan="7" class="empty-state">
+          <td colspan="6" class="empty-state">
             ${
               noCatalogYet
                 ? `<div style="padding:12px 0;">
@@ -438,7 +431,6 @@ App.inventoryModule = {
         const out = stock <= 0;
         const low = stock > 0 && stock <= threshold;
         const barPct = out ? 0 : Math.max(8, Math.min(100, Math.round((stock / maxStock) * 100)));
-        const stockValue = Number(p.unit_price || 0) * Math.max(0, stock);
         const highlighted = this.highlightProductIds.has(String(p.id));
         const badgeCls = out ? "status-Cancelado" : low ? "status-StockBajo" : "status-Disponible";
         const badgeTxt = out ? "Agotado" : low ? "Stock bajo" : "Disponible";
@@ -452,8 +444,8 @@ App.inventoryModule = {
           </td>
           <td><span class="cat-tag">${App.fmt.esc(p.category)}</span></td>
           <td class="tabular">
-            <div class="order-total-main">${App.fmt.money(p.unit_price)}</div>
-            <div class="order-total-sub">${App.fmt.usdToBs(p.unit_price)} · ${App.fmt.esc(p.unit)}</div>
+            <div class="order-total-main">${App.fmt.usdToBs(p.unit_price)}</div>
+            <div class="order-total-sub">${App.fmt.money(p.unit_price)} · IVA incl. · ${App.fmt.esc(p.unit)}</div>
           </td>
           <td class="tabular">
             <div class="inv-stock-cell">
@@ -468,10 +460,6 @@ App.inventoryModule = {
           </td>
           <td>
             <span class="status-badge ${badgeCls}"><span class="status-dot"></span>${badgeTxt}</span>
-          </td>
-          <td class="tabular">
-            <div class="order-total-main">${App.fmt.money(stockValue)}</div>
-            <div class="order-total-sub">${App.fmt.usdToBs(stockValue)}</div>
           </td>
         </tr>`;
       })
@@ -495,7 +483,6 @@ App.inventoryModule = {
         const out = stock <= 0;
         const low = stock > 0 && stock <= threshold;
         const barPct = out ? 0 : Math.max(8, Math.min(100, Math.round((stock / maxStock) * 100)));
-        const stockValue = Number(p.unit_price || 0) * Math.max(0, stock);
         const badgeCls = out ? "status-Cancelado" : low ? "status-StockBajo" : "status-Disponible";
         const badgeTxt = out ? "Agotado" : low ? "Stock bajo" : "Disponible";
 
@@ -519,16 +506,12 @@ App.inventoryModule = {
             <div class="inv-stock-bar-track" aria-hidden="true">
               <div class="inv-stock-bar-fill ${low ? "inv-stock-bar-fill--low" : ""}" style="width:${barPct}%"></div>
             </div>
-            <div class="inv-card-stock-row inv-card-val-row tabular">
-              <span>Valor en stock</span>
-              <span>${App.fmt.money(stockValue)} · ${App.fmt.usdToBs(stockValue)}</span>
-            </div>
           </div>
 
           <div class="product-footer">
             <div class="tabular">
-              <div class="product-price">${App.fmt.money(p.unit_price)}</div>
-              <div class="product-price-bs">${App.fmt.usdToBs(p.unit_price)}</div>
+              <div class="product-price">${App.fmt.usdToBs(p.unit_price)}</div>
+              <div class="product-price-bs">${App.fmt.money(p.unit_price)} · IVA incl.</div>
             </div>
           </div>
         </article>`;

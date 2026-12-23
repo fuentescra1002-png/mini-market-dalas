@@ -487,9 +487,16 @@ def create_order(payload: Dict[str, Any]) -> Dict[str, Any]:
                 f"disponible {available_stock}, solicitado {requested_qty}."
             )
 
-    subtotal = round(subtotal, 2)
-    tax_amount = round(subtotal * tax_rate, 2)
-    total = round(subtotal + tax_amount, 2)
+    gross_total = round(subtotal, 2)
+    base_net = round(gross_total / (1.0 + config.TAX_RATE_BS), 2)
+    if tax_rate > 0:
+        subtotal = base_net
+        tax_amount = round(gross_total - base_net, 2)
+        total = gross_total
+    else:
+        subtotal = base_net
+        tax_amount = 0.0
+        total = base_net
     total_bs = round(total * exchange_rate, 2)
 
     client_rows = _request(
